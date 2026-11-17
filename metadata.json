@@ -1,0 +1,6 @@
+{
+  "name": "THRiLLZ Creative Studio",
+  "description": "Multidisciplinary creative production company and operations platform across production, creative strategy, talent management, equipment rentals, and experiential activations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1364 @@
+{
+  "schemaVersion": "1c",
+  "users": [
+    {
+      "id": "usr-super-admin",
+      "email": "admin@studio.thrillz.org",
+      "fullName": "Oghenekevwe Efe",
+      "phone": "+234 803 000 1001",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "organisationName": "THRiLLZ Creative Studio",
+      "thrillzUserId": "thz-core-admin-01",
+      "roles": [
+        "super_admin",
+        "studio_admin"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-pm-01",
+      "email": "pm@studio.thrillz.org",
+      "fullName": "Chidinma Okafor",
+      "phone": "+234 803 000 1002",
+      "city": "Warri",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "organisationName": "THRiLLZ Creative Studio",
+      "roles": [
+        "project_manager",
+        "production_manager"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-client-01",
+      "email": "client@verveafrica.example",
+      "fullName": "Ufuoma Onome",
+      "phone": "+234 809 555 2200",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "organisationName": "Delta Crest Hospitality Group",
+      "roles": [
+        "client"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-talent-01",
+      "email": "zainab.talent@example.com",
+      "fullName": "Ejiro Okoh",
+      "phone": "+234 802 444 3311",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "roles": [
+        "represented_talent"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-talent-02",
+      "email": "emeka.talent@example.com",
+      "fullName": "Emeka Nwosu",
+      "phone": "+234 818 777 8899",
+      "city": "Abraka",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "roles": [
+        "registered_talent"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-crew-01",
+      "email": "crew@studio.thrillz.org",
+      "fullName": "Tega Ovie",
+      "phone": "+234 805 333 4422",
+      "city": "Warri",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "roles": [
+        "crew_member"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "usr-vendor-01",
+      "email": "vendor@cinerentng.example",
+      "fullName": "Ifeanyi Azubuike",
+      "phone": "+234 806 222 9900",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "organisationName": "Anioma Cine Optics Ltd",
+      "roles": [
+        "equipment_vendor"
+      ],
+      "status": "active",
+      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "div-01",
+      "number": "01",
+      "slug": "production",
+      "title": "Production & Entertainment",
+      "shortTitle": "Production",
+      "summary": "End-to-end commercial films, music videos, documentaries, branded entertainment, and original IP across Asaba, Warri, and Delta State.",
+      "philosophy": "Every frame is engineered from treatment through colour grade under one unified THRiLLZ production roof.",
+      "services": [
+        "Film production",
+        "Commercial production",
+        "Brand films",
+        "Music videos",
+        "Documentary production",
+        "Photography production",
+        "Corporate video production",
+        "Event filming",
+        "Live production",
+        "Original content development",
+        "Entertainment & IP production"
+      ],
+      "capabilities": [
+        "Full pre-production, casting, location scouting & permits across Asaba, Warri & regional corridors",
+        "Cinema camera packages, grip, lighting and multi-cam live broadcast engineering",
+        "Offline/online edit suites, colour grading, Dolby mix & broadcast commercial mastering"
+      ],
+      "deliverables": [
+        "Master 4K/6K cinema & broadcast commercial masters",
+        "Social & vertical cutdowns for THRiLLZ digital campaigns",
+        "Call sheets, shot lists & production wrap books"
+      ],
+      "heroImage": "/src/assets/images/hero_delta_cinema_set_1794942890472.jpg"
+    },
+    {
+      "id": "div-02",
+      "number": "02",
+      "slug": "creative-strategy",
+      "title": "Creative Media & Strategy",
+      "shortTitle": "Strategy",
+      "summary": "Brand architecture, creative direction, integrated campaign ecosystems, and culturally fluent storytelling engineered for Delta State and national brands.",
+      "philosophy": "Strategy without production craft stays on slides; we build campaign systems designed to be filmed, staged, and experienced.",
+      "services": [
+        "Brand strategy",
+        "Creative direction",
+        "Campaign development",
+        "Creative consulting",
+        "Social media strategy",
+        "Content strategy",
+        "Media planning",
+        "Digital campaigns",
+        "Brand storytelling",
+        "Creative communications"
+      ],
+      "capabilities": [
+        "Regional consumer insight research across Delta State commerce, campus & hospitality corridors",
+        "Multi-channel campaign architecture & media rollout calendars integrated with THRiLLZ discovery",
+        "Executive creative direction & visual identity supervision on set"
+      ],
+      "deliverables": [
+        "Creative strategy playbooks & campaign decks",
+        "Media rollout & channel distribution matrices",
+        "Campaign KPI tracking & post-campaign impact dossiers"
+      ],
+      "heroImage": "/src/assets/images/portfolio_commercial_film_1794940928981.jpg"
+    },
+    {
+      "id": "div-03",
+      "number": "03",
+      "slug": "talent",
+      "title": "Talent Management & Representation",
+      "shortTitle": "Talent",
+      "summary": "Structured discovery, screening, representation, and commercial booking management for directors, artistes, actors, models, and creators across Delta State.",
+      "philosophy": "We distinguish clearly between registered creatives, studio-verified professionals, and officially represented roster talent.",
+      "services": [
+        "Artistes and musicians",
+        "Actors and performers",
+        "Models",
+        "Influencers and content creators",
+        "Photographers & videographers",
+        "Directors",
+        "Designers & writers",
+        "Presenters and hosts"
+      ],
+      "capabilities": [
+        "Rigorous administrative vetting before verification or representation agreement",
+        "End-to-end contract negotiation, usage rights & commission governance",
+        "Direct casting pipeline into THRiLLZ commercials, Nollywood corridor films & brand activations"
+      ],
+      "deliverables": [
+        "Location-verified talent shortlists & casting reels",
+        "Representation contracts & release forms",
+        "Transparent booking schedules & fee settlements"
+      ],
+      "heroImage": "/src/assets/images/portfolio_music_video_1794940928823.jpg"
+    },
+    {
+      "id": "div-04",
+      "number": "04",
+      "slug": "equipment",
+      "title": "Equipment & Production Resources",
+      "shortTitle": "Equipment",
+      "summary": "Studio-owned and vetted partner cinema cameras, prime optics, lighting, audio, grip, and stage infrastructure stationed in Asaba and Warri.",
+      "philosophy": "Reliable technical readiness keeps shoots on schedule. Every kit is verified by location, condition-logged, and protected against double booking.",
+      "services": [
+        "Cinema Cameras",
+        "Anamorphic & Spherical Lenses",
+        "LED & Tungsten Lighting",
+        "Location Audio & Comms",
+        "Video Village & Wireless Monitoring",
+        "Grip, Dollies & Motion Control",
+        "Production Accessories",
+        "Mobile & Studio Resources"
+      ],
+      "capabilities": [
+        "Conflict-checked availability engine against confirmed rentals & maintenance windows",
+        "Location-accurate inventory tracking across Asaba, Warri & dispatchable expansion corridors",
+        "Approved partner vendor network scaling technical capacity cleanly across Delta State"
+      ],
+      "deliverables": [
+        "Prepped, bench-tested cinema packages",
+        "Digital handover & return condition logs",
+        "Itemised NGN/multi-currency rental quotations"
+      ],
+      "heroImage": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg"
+    },
+    {
+      "id": "div-05",
+      "number": "05",
+      "slug": "experiences",
+      "title": "Experiences & Creative Activations",
+      "shortTitle": "Experiences",
+      "summary": "Physical brand activations, lifestyle events, campus pop-ups, cultural festivals, and immersive installations built in partnership with the THRiLLZ ecosystem.",
+      "philosophy": "Every Thrill Leaves a Trail — we turn brand narratives into live cultural experiences across Asaba, Warri, Abraka, and Ughelli.",
+      "services": [
+        "Brand activations",
+        "Experiential marketing",
+        "Event conceptualisation",
+        "Event production",
+        "Entertainment programming",
+        "Pop-up experiences",
+        "Cultural experiences",
+        "Lifestyle experiences",
+        "Immersive installations"
+      ],
+      "capabilities": [
+        "Spatial fabrication, stage rigging, lighting design & audiovisual engineering",
+        "Venue sourcing, local permit coordination, crowd flow & technical crew management",
+        "Integrated live capture & THRiLLZ TRAIL storytelling on site"
+      ],
+      "deliverables": [
+        "3D spatial concepts & fabrication schematics",
+        "Run-of-show, venue logistics & safety plans",
+        "Post-event impact & live media capture package"
+      ],
+      "heroImage": "/src/assets/images/portfolio_brand_activation_1794940929402.jpg"
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "pf-01",
+      "slug": "niger-bridge-horizon-asaba-tvc",
+      "title": "Horizon Over the Niger: Asaba Flagship Commercial",
+      "clientName": "Delta Crest Hospitality Group",
+      "category": "Commercials",
+      "divisionSlug": "production",
+      "year": 2026,
+      "location": "Asaba, Delta State",
+      "summary": "A 90-second anamorphic launch film captured along the Asaba waterfront corridor and civic skyline with full gimbal tracking.",
+      "challenge": "Execute dusk-to-night exterior cinematography across high-traffic approaches while coordinating a 24-person local crew.",
+      "execution": "Deployed our ARRI Alexa Mini LF unit out of Asaba with wireless Teradek monitoring for real-time hospitality executive review.",
+      "outcomeMetrics": [
+        "1.9M organic & regional broadcast views in 21 days",
+        "Zero safety incidents across 3 night shoot calls",
+        "Delivered in 4K theatrical, TVC & vertical THRiLLZ cutdowns"
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Ejiro Okoh"
+        },
+        {
+          "role": "Director of Photography",
+          "name": "Tega Ovie"
+        },
+        {
+          "role": "Executive Producer",
+          "name": "THRiLLZ Creative Studio"
+        }
+      ],
+      "coverImage": "/src/assets/images/portfolio_commercial_film_1794940928981.jpg",
+      "featured": true,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "pf-02",
+      "slug": "warri-sound-monolith-sessions",
+      "title": "Monolith Sessions: Warri Harbour Resonance",
+      "clientName": "South-South Sound Collective",
+      "category": "Video Projects",
+      "divisionSlug": "production",
+      "year": 2026,
+      "location": "Warri, Delta State",
+      "summary": "Live performance film pairing contemporary Niger Delta instrumentation with brutalist architectural staging and bold orange-amber lighting.",
+      "challenge": "Capture live multi-track acoustics in an industrial warehouse space without sacrificing stark cinema lighting contrast.",
+      "execution": "Rigged 12 diffused high-output RGBWW fixtures alongside dual-camera Steadicam choreography operated by our Warri production crew.",
+      "outcomeMetrics": [
+        "Featured across 5 African music editorial channels",
+        "940K YouTube streams within 14 days of release"
+      ],
+      "credits": [
+        {
+          "role": "Creative Director",
+          "name": "Ejiro Okoh"
+        },
+        {
+          "role": "Sound Engineer",
+          "name": "Kelechi Eze"
+        }
+      ],
+      "coverImage": "/src/assets/images/portfolio_music_video_1794940928823.jpg",
+      "featured": true,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "pf-03",
+      "slug": "thrillz-trail-abraka-river-pavilion",
+      "title": "THRiLLZ TRAIL: Abraka Riverfront Experience",
+      "clientName": "THRiLLZ Ecosystem Partners",
+      "category": "Brand Activations",
+      "divisionSlug": "experiences",
+      "year": 2026,
+      "location": "Abraka, Delta State",
+      "summary": "A two-day curated hospitality, lifestyle, and kinetic light installation linking local venues, campus creators, and live acoustic performances.",
+      "challenge": "Deploy weather-resilient stage lighting, spatial sound, and a live portrait capture studio in a riverfront corridor.",
+      "execution": "Engineered modular weather-sealed truss lighting paired with THRiLLZ TRAIL guest check-ins and real-time creator reels.",
+      "outcomeMetrics": [
+        "2,800+ verified attendees across two nights",
+        "86 creator & hospitality partner features"
+      ],
+      "credits": [
+        {
+          "role": "Experiential Producer",
+          "name": "Chidinma Okafor"
+        },
+        {
+          "role": "Talent Curation",
+          "name": "THRiLLZ Talent Division"
+        }
+      ],
+      "coverImage": "/src/assets/images/portfolio_brand_activation_1794940929402.jpg",
+      "featured": true,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "pf-04",
+      "slug": "echoes-of-the-creeks-warri-ughelli",
+      "title": "Echoes of the Creeks: Warri & Ughelli Enterprise",
+      "clientName": "Niger Delta Enterprise Initiative",
+      "category": "Documentaries",
+      "divisionSlug": "production",
+      "year": 2025,
+      "location": "Warri & Ughelli, Delta State",
+      "summary": "A 28-minute documentary chronicling coastal boatbuilders, aquaculture founders, and resilient local supply chains across Delta State.",
+      "challenge": "Operate a lean amphibious camera unit across riverine communities while maintaining cinema-grade audio and colour fidelity.",
+      "execution": "Equipped a 5-person documentary unit with weather-sealed cinema rigs, field sound mixers, and community liaison producers.",
+      "outcomeMetrics": [
+        "Official selection at 3 African documentary festivals",
+        "Screened across 12 regional enterprise summits"
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Ngozi Umeh"
+        },
+        {
+          "role": "Field Producer",
+          "name": "THRiLLZ Documentary Unit"
+        }
+      ],
+      "coverImage": "/src/assets/images/hero_delta_cinema_set_1794942890472.jpg",
+      "featured": false,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "pf-05",
+      "slug": "delta-commerce-rebrand-campaign",
+      "title": "Delta Commerce & Hospitality Launch System",
+      "clientName": "Verve & Merchant Partners",
+      "category": "Campaigns",
+      "divisionSlug": "creative-strategy",
+      "year": 2026,
+      "location": "Asaba · Warri · Ughelli",
+      "summary": "Integrated brand strategy, OOH campaign design, and multi-format social storytelling connecting Delta State merchants to digital discovery.",
+      "challenge": "Unify local business trust with modern visual polish for hospitality, retail, and lifestyle venues launching on THRiLLZ.",
+      "execution": "Produced strategic playbooks, 3 commercial hero spots, and 18 creator-led neighbourhood spotlights.",
+      "outcomeMetrics": [
+        "+58% qualified THRiLLZ partner venue enquiries in Q1",
+        "Deployed across Asaba & Warri commercial corridors"
+      ],
+      "credits": [
+        {
+          "role": "Lead Strategist",
+          "name": "Oghenekevwe Efe"
+        },
+        {
+          "role": "Creative Direction",
+          "name": "THRiLLZ Strategy Lab"
+        }
+      ],
+      "coverImage": "/src/assets/images/portfolio_commercial_film_1794940928981.jpg",
+      "featured": false,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "pf-06",
+      "slug": "asaba-cinema-prep-bay-showcase",
+      "title": "Asaba Cinema Prep & Optical Inventory Pipeline",
+      "clientName": "THRiLLZ Technical Infrastructure",
+      "category": "Original Productions",
+      "divisionSlug": "equipment",
+      "year": 2026,
+      "location": "Asaba, Delta State",
+      "summary": "Pre-shoot camera build verification, optical collimation checks, and serialized kit manifests supporting Nollywood and commercial crews in Asaba.",
+      "challenge": "Eliminate shoot delays caused by unverified third-party gear handovers across Delta State sets.",
+      "execution": "Standardised pre-shoot bench checks, battery telemetry inspection, and conflict-checked booking reservations.",
+      "outcomeMetrics": [
+        "99.4% on-set technical uptime across 48 Delta shoot days",
+        "Same-day kit dispatch between Asaba and Warri hubs"
+      ],
+      "credits": [
+        {
+          "role": "Head of Technical Ops",
+          "name": "Ifeanyi Azubuike"
+        }
+      ],
+      "coverImage": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "featured": false,
+      "published": true,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "talents": [
+    {
+      "id": "tal-01",
+      "slug": "ejiro-okoh",
+      "userId": "usr-talent-01",
+      "displayName": "Ejiro Okoh",
+      "category": "Director & Creative Director",
+      "representationStatus": "represented",
+      "verified": true,
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "bio": "Commercial and music-film director anchored in Asaba, known for architectural framing, expressive lighting, and contemporary Delta visual storytelling.",
+      "skills": [
+        "Commercial Directing",
+        "Treatment Writing",
+        "Creative Direction",
+        "Casting"
+      ],
+      "experienceYears": 8,
+      "availabilityStatus": "available",
+      "portfolioHighlights": [
+        {
+          "title": "Horizon Over the Niger",
+          "format": "Commercial 90s",
+          "year": 2026
+        },
+        {
+          "title": "Monolith Sessions Warri",
+          "format": "Music Film",
+          "year": 2026
+        }
+      ],
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "handle": "@ejirookoh.film"
+        },
+        {
+          "platform": "Vimeo",
+          "handle": "vimeo.com/ejirookoh"
+        }
+      ],
+      "portraitUrl": "/src/assets/images/portfolio_music_video_1794940928823.jpg",
+      "thrillzPartnerId": "thz-creator-101",
+      "featured": true,
+      "email": "zainab.talent@example.com",
+      "phone": "+234 802 444 3311",
+      "dayRateMinor": 45000000,
+      "currency": "NGN",
+      "agreementSigned": true,
+      "screeningNotes": "Exclusive commercial representation agreement signed Jan 2026."
+    },
+    {
+      "id": "tal-02",
+      "slug": "tega-ovie",
+      "userId": "usr-crew-01",
+      "displayName": "Tega Ovie",
+      "category": "Cinematographer / Director",
+      "representationStatus": "represented",
+      "verified": true,
+      "city": "Warri",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "bio": "Director of Photography based in Warri specialising in large-format digital cinema, night exteriors, and live waterfront production.",
+      "skills": [
+        "ARRI Alexa Mini LF",
+        "Anamorphic Lighting",
+        "Steadicam Ops",
+        "Color Pipeline"
+      ],
+      "experienceYears": 10,
+      "availabilityStatus": "booked",
+      "portfolioHighlights": [
+        {
+          "title": "Horizon Over the Niger",
+          "format": "Commercial TVC",
+          "year": 2026
+        }
+      ],
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "handle": "@tega.optics"
+        }
+      ],
+      "portraitUrl": "/src/assets/images/hero_delta_cinema_set_1794942890472.jpg",
+      "featured": true,
+      "email": "crew@studio.thrillz.org",
+      "phone": "+234 805 333 4422",
+      "dayRateMinor": 50000000,
+      "currency": "NGN",
+      "agreementSigned": true
+    },
+    {
+      "id": "tal-03",
+      "slug": "amara-chukwu",
+      "userId": "usr-tal-03",
+      "displayName": "Amara Chukwu",
+      "category": "Actor & Presenter",
+      "representationStatus": "verified",
+      "verified": true,
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "bio": "Screen actor, live event host, and voice artist active across Asaba film sets and THRiLLZ hospitality activations.",
+      "skills": [
+        "Screen Acting",
+        "Live Hosting",
+        "Voiceover",
+        "Teleprompter"
+      ],
+      "experienceYears": 6,
+      "availabilityStatus": "available",
+      "portfolioHighlights": [
+        {
+          "title": "THRiLLZ TRAIL Abraka Opening",
+          "format": "Live Host",
+          "year": 2026
+        }
+      ],
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "handle": "@amarachukwu"
+        }
+      ],
+      "portraitUrl": "/src/assets/images/portfolio_brand_activation_1794940929402.jpg",
+      "featured": true,
+      "email": "amara.c@example.com",
+      "phone": "+234 809 301 7742",
+      "dayRateMinor": 22000000,
+      "currency": "NGN",
+      "agreementSigned": false
+    },
+    {
+      "id": "tal-04",
+      "slug": "efeosa-ighodaro",
+      "userId": "usr-tal-04",
+      "displayName": "Efeosa Ighodaro",
+      "category": "Artiste & Sound Designer",
+      "representationStatus": "independent",
+      "verified": true,
+      "city": "Ughelli",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "bio": "Independent composer and sound designer scoring commercial films, cultural documentaries, and live brand showcases across Delta State.",
+      "skills": [
+        "Original Score",
+        "Sound Design",
+        "Live Performance",
+        "Audio Mastering"
+      ],
+      "experienceYears": 7,
+      "availabilityStatus": "available",
+      "portfolioHighlights": [
+        {
+          "title": "Echoes of the Creeks Score",
+          "format": "Documentary Score",
+          "year": 2025
+        }
+      ],
+      "socialLinks": [
+        {
+          "platform": "Spotify",
+          "handle": "Efeosa Sound"
+        }
+      ],
+      "portraitUrl": "/src/assets/images/portfolio_music_video_1794940928823.jpg",
+      "featured": false,
+      "email": "efeosa.sound@example.com",
+      "phone": "+234 807 555 0192",
+      "dayRateMinor": 28000000,
+      "currency": "NGN",
+      "agreementSigned": false
+    },
+    {
+      "id": "tal-05",
+      "slug": "emeka-nwosu",
+      "userId": "usr-talent-02",
+      "displayName": "Emeka Nwosu",
+      "category": "Photographer & Retoucher",
+      "representationStatus": "registered",
+      "verified": false,
+      "city": "Abraka",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "bio": "Editorial portrait and architecture photographer stationed in Abraka currently awaiting studio portfolio screening.",
+      "skills": [
+        "Medium Format",
+        "Tethered Studio",
+        "Editorial Retouching"
+      ],
+      "experienceYears": 4,
+      "availabilityStatus": "available",
+      "portfolioHighlights": [
+        {
+          "title": "Abraka Ethiope Light Series",
+          "format": "Photo Essay",
+          "year": 2025
+        }
+      ],
+      "socialLinks": [
+        {
+          "platform": "Instagram",
+          "handle": "@emekanwosu.raw"
+        }
+      ],
+      "portraitUrl": "/src/assets/images/portfolio_commercial_film_1794940928981.jpg",
+      "featured": false,
+      "email": "emeka.talent@example.com",
+      "phone": "+234 818 777 8899",
+      "dayRateMinor": 16000000,
+      "currency": "NGN",
+      "agreementSigned": false,
+      "screeningNotes": "New Abraka talent registration pending studio verification review."
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq-01",
+      "slug": "arri-alexa-mini-lf-package",
+      "name": "ARRI Alexa Mini LF Production Package",
+      "category": "Cameras",
+      "ownershipType": "studio_owned",
+      "ownerName": "THRiLLZ Studio Vault (Asaba)",
+      "approvalStatus": "approved",
+      "condition": "mint",
+      "dailyRateMinor": 42000000,
+      "securityDepositMinor": 50000000,
+      "currency": "NGN",
+      "locationCity": "Asaba",
+      "specs": [
+        "4.5K Large-Format Open Gate Sensor",
+        "LPL & PL Mounts Included",
+        "4x 1TB Codex Compact Drives + Reader",
+        "MVF-2 EVF, Cage & 4x B-Mount Batteries"
+      ],
+      "description": "Flagship large-format cinema camera package stationed in Asaba, prepped with Codex media and studio baseplate.",
+      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "maintenanceWindows": [
+        {
+          "startDate": "2026-12-28",
+          "endDate": "2026-12-30",
+          "reason": "Quarterly sensor calibration"
+        }
+      ],
+      "confirmedBookings": [
+        {
+          "startDate": "2026-12-10",
+          "endDate": "2026-12-12",
+          "reference": "RNT-2026-014"
+        }
+      ]
+    },
+    {
+      "id": "eq-02",
+      "slug": "atlas-orion-anamorphic-set",
+      "name": "Atlas Orion 2x Anamorphic Prime Set (32/50/80mm)",
+      "category": "Lenses",
+      "ownershipType": "partner_vendor",
+      "ownerName": "Anioma Cine Optics Ltd",
+      "ownerUserId": "usr-vendor-01",
+      "thrillzVendorId": "thz-vendor-201",
+      "approvalStatus": "approved",
+      "condition": "mint",
+      "dailyRateMinor": 26000000,
+      "securityDepositMinor": 35000000,
+      "currency": "NGN",
+      "locationCity": "Asaba",
+      "specs": [
+        "T2.0 Fast Aperture Across Set",
+        "PL Mount · 114mm Front Diameter",
+        "Classic Oval Bokeh & Streak Flare",
+        "Pelican 1510 Custom Laser-Cut Flight Case"
+      ],
+      "description": "Matched 3-lens 2x anamorphic cinema prime set supplied by approved Asaba partner Anioma Cine Optics.",
+      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "maintenanceWindows": [],
+      "confirmedBookings": [
+        {
+          "startDate": "2026-12-15",
+          "endDate": "2026-12-17",
+          "reference": "RNT-2026-019"
+        }
+      ]
+    },
+    {
+      "id": "eq-03",
+      "slug": "aputure-electro-storm-cs15-kit",
+      "name": "Aputure Electro Storm CS15 RGBWW Dual Kit",
+      "category": "Lighting",
+      "ownershipType": "studio_owned",
+      "ownerName": "THRiLLZ Studio Vault (Warri)",
+      "approvalStatus": "approved",
+      "condition": "mint",
+      "dailyRateMinor": 14500000,
+      "securityDepositMinor": 15000000,
+      "currency": "NGN",
+      "locationCity": "Warri",
+      "specs": [
+        "1500W High-Output RGBWW Point Source",
+        "CRMX LumenRadio & Sidus Link Pro",
+        "F14 Electronic Fresnel + Motorized Yoke",
+        "IP65 Weather-Resistant Head & Ballast"
+      ],
+      "description": "High-output colour-tunable cinema fixture pair stationed in Warri for night exteriors and live event activations.",
+      "imageUrl": "/src/assets/images/hero_delta_cinema_set_1794942890472.jpg",
+      "maintenanceWindows": [],
+      "confirmedBookings": []
+    },
+    {
+      "id": "eq-04",
+      "slug": "sound-devices-833-location-kit",
+      "name": "Sound Devices 833 + Schoeps CMIT 5U Location Kit",
+      "category": "Audio Equipment",
+      "ownershipType": "studio_owned",
+      "ownerName": "THRiLLZ Studio Vault (Warri)",
+      "approvalStatus": "approved",
+      "condition": "good",
+      "dailyRateMinor": 9500000,
+      "securityDepositMinor": 12000000,
+      "currency": "NGN",
+      "locationCity": "Warri",
+      "specs": [
+        "8-Channel / 12-Track Field Mixer-Recorder",
+        "4x Digital Hybrid Wireless Channels",
+        "Timecode Tentacle Sync E Dual Pack",
+        "Carbon Boom Pole & Wind Blimp"
+      ],
+      "description": "Complete dialogue and documentary location sound package stationed in our Warri hub.",
+      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "maintenanceWindows": [],
+      "confirmedBookings": []
+    },
+    {
+      "id": "eq-05",
+      "slug": "teradek-bolt-6-lt-video-village",
+      "name": "Teradek Bolt 6 LT 1500 + SmallHD Cine 18 Monitor",
+      "category": "Video Equipment",
+      "ownershipType": "partner_vendor",
+      "ownerName": "Anioma Cine Optics Ltd",
+      "ownerUserId": "usr-vendor-01",
+      "approvalStatus": "pending",
+      "condition": "mint",
+      "dailyRateMinor": 11000000,
+      "securityDepositMinor": 15000000,
+      "currency": "NGN",
+      "locationCity": "Asaba",
+      "specs": [
+        "6GHz Zero-Delay Wireless Video (1500 ft)",
+        "4K 18-inch 1100-nit Director Monitor",
+        "12G-SDI & HDMI Dual Cross-Conversion"
+      ],
+      "description": "Pending partner equipment submission in Asaba awaiting Studio Admin technical inspection.",
+      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "maintenanceWindows": [],
+      "confirmedBookings": []
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "opp-01",
+      "reference": "OPP-2026-041",
+      "title": "Lead Vocalist & Screen Performer — Delta Brand Anthem Film",
+      "divisionSlug": "production",
+      "category": "Commercial Shoot",
+      "location": "Asaba, Delta State",
+      "shootDates": "14–16 Dec 2026",
+      "compensationLabel": "NGN 650,000 – 900,000 (Buyout Included)",
+      "description": "Seeking a commanding vocalist and movement performer for a 60-second hospitality launch commercial filming in Asaba.",
+      "requirements": [
+        "Live vocal presence",
+        "Full availability 14–16 Dec in Asaba",
+        "Showreel required"
+      ],
+      "status": "open",
+      "applicationCount": 1,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "opp-02",
+      "reference": "OPP-2026-042",
+      "title": "Steadicam Operator & 1st AC — Warri Night Unit",
+      "divisionSlug": "production",
+      "category": "Production Crew Requirement",
+      "location": "Warri, Delta State",
+      "shootDates": "19–20 Dec 2026",
+      "compensationLabel": "NGN 320,000 / day",
+      "description": "Experienced Steadicam operator with Alexa Mini LF build familiarity for overnight commercial exterior sequence in Warri.",
+      "requirements": [
+        "Minimum 3 years commercial Steadicam credits",
+        "Own vest & sled preferred"
+      ],
+      "status": "open",
+      "applicationCount": 0,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "opp-03",
+      "reference": "OPP-2026-043",
+      "title": "Experiential Producer & Staging Lead — THRiLLZ Pop-Up Series",
+      "divisionSlug": "experiences",
+      "category": "Brand Activation",
+      "location": "Abraka, Delta State",
+      "shootDates": "Jan 2027",
+      "compensationLabel": "NGN 1,100,000 Project Fee",
+      "description": "Collaborate with THRiLLZ Experiences on an interactive riverfront and campus pop-up showcase in Abraka.",
+      "requirements": [
+        "Scenic & spatial staging supervision",
+        "Local Delta vendor coordination"
+      ],
+      "status": "open",
+      "applicationCount": 0,
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-01",
+      "opportunityId": "opp-01",
+      "userId": "usr-talent-01",
+      "applicantName": "Ejiro Okoh",
+      "applicantRole": "represented_talent",
+      "note": "Available across all three Asaba shoot dates with full commercial reel.",
+      "status": "shortlisted",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq-01",
+      "reference": "ENQ-2026-088",
+      "fullName": "Ufuoma Onome",
+      "email": "client@verveafrica.example",
+      "phone": "+234 809 555 2200",
+      "organisationName": "Delta Crest Hospitality Group",
+      "isThrillzBusiness": true,
+      "thrillzBusinessId": "thz-biz-042",
+      "thrillzBusinessName": "Delta Crest Resorts (THRiLLZ Partner)",
+      "divisionSlug": "production",
+      "serviceInterest": "Commercial production",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "budgetRange": "NGN 15M – 28M",
+      "currency": "NGN",
+      "targetDate": "2026-12-18",
+      "briefSummary": "Flagship resort launch film in Asaba + 6 vertical social cutdowns and photography campaign for THRiLLZ discovery.",
+      "leadStatus": "proposal_sent",
+      "assignedManagerName": "Chidinma Okafor",
+      "internalNotes": "THRiLLZ ecosystem business referral; treatment approved for Asaba & Warri rollout.",
+      "submittedByUserId": "usr-client-01",
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "updatedAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "enq-02",
+      "reference": "ENQ-2026-089",
+      "fullName": "Osaze Igbinedion",
+      "email": "o.igbinedion@warriharbour.example",
+      "phone": "+234 803 882 1140",
+      "organisationName": "Warri Waterfront Bistro",
+      "isThrillzBusiness": true,
+      "thrillzBusinessId": "thz-biz-077",
+      "thrillzBusinessName": "Warri Waterfront Bistro",
+      "divisionSlug": "experiences",
+      "serviceInterest": "Brand activations",
+      "city": "Warri",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "budgetRange": "NGN 8M – 14M",
+      "currency": "NGN",
+      "targetDate": "2027-01-22",
+      "briefSummary": "Weekend acoustic lifestyle activation and promotional photography package along the Warri waterfront.",
+      "leadStatus": "new",
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "updatedAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-01",
+      "reference": "TCS-PRJ-2026-012",
+      "title": "Delta Crest Asaba Commercial & Social Suite",
+      "clientUserId": "usr-client-01",
+      "clientName": "Delta Crest Hospitality Group",
+      "divisionSlug": "production",
+      "category": "Commercial production",
+      "projectManagerName": "Chidinma Okafor",
+      "status": "post_production",
+      "budgetMinor": 2250000000,
+      "currency": "NGN",
+      "startDate": "2026-10-15",
+      "targetCompletionDate": "2026-12-05",
+      "city": "Asaba",
+      "state": "Delta State",
+      "milestones": [
+        {
+          "id": "ms-1",
+          "title": "Creative Treatment & Storyboard Sign-off",
+          "dueDate": "2026-10-25",
+          "completed": true
+        },
+        {
+          "id": "ms-2",
+          "title": "Principal Photography (Asaba Corridor)",
+          "dueDate": "2026-11-08",
+          "completed": true
+        },
+        {
+          "id": "ms-3",
+          "title": "Offline Cut & Colour Grade Delivery",
+          "dueDate": "2026-11-28",
+          "completed": false
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "dlv-1",
+          "title": "90s Hero Commercial Master (4K ProRes)",
+          "status": "in_review"
+        },
+        {
+          "id": "dlv-2",
+          "title": "6x 15s Vertical Cutdowns",
+          "status": "pending"
+        }
+      ],
+      "assignedCrewIds": [
+        "usr-crew-01"
+      ],
+      "assignedTalentIds": [
+        "tal-01",
+        "tal-02"
+      ],
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "prj-02",
+      "reference": "TCS-PRJ-2026-015",
+      "title": "South-South Sound Monolith Live Session Vol. 2",
+      "clientName": "South-South Sound Collective",
+      "divisionSlug": "production",
+      "category": "Music videos",
+      "projectManagerName": "Oghenekevwe Efe",
+      "status": "pre_production",
+      "budgetMinor": 1420000000,
+      "currency": "NGN",
+      "startDate": "2026-11-10",
+      "targetCompletionDate": "2026-12-20",
+      "city": "Warri",
+      "state": "Delta State",
+      "milestones": [
+        {
+          "id": "ms-4",
+          "title": "Stage Lighting Plot & Warri Set Rig",
+          "dueDate": "2026-11-24",
+          "completed": false
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "dlv-3",
+          "title": "Full Performance Film + Atmos Master",
+          "status": "pending"
+        }
+      ],
+      "assignedCrewIds": [
+        "usr-crew-01"
+      ],
+      "assignedTalentIds": [
+        "tal-01"
+      ],
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "rentals": [
+    {
+      "id": "rnt-01",
+      "reference": "RNT-2026-014",
+      "equipmentId": "eq-01",
+      "equipmentName": "ARRI Alexa Mini LF Production Package",
+      "locationCity": "Asaba",
+      "requesterUserId": "usr-client-01",
+      "requesterName": "Ufuoma Onome",
+      "requesterEmail": "client@verveafrica.example",
+      "requesterPhone": "+234 809 555 2200",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-12",
+      "days": 3,
+      "estimatedRentalMinor": 126000000,
+      "securityDepositMinor": 50000000,
+      "totalQuotedMinor": 185450000,
+      "currency": "NGN",
+      "status": "confirmed",
+      "projectNotes": "Second unit pickup shoot in Asaba.",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "rnt-02",
+      "reference": "RNT-2026-021",
+      "equipmentId": "eq-03",
+      "equipmentName": "Aputure Electro Storm CS15 RGBWW Dual Kit",
+      "locationCity": "Warri",
+      "requesterUserId": "usr-crew-01",
+      "requesterName": "Tega Ovie",
+      "requesterEmail": "crew@studio.thrillz.org",
+      "requesterPhone": "+234 805 333 4422",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-19",
+      "days": 2,
+      "estimatedRentalMinor": 29000000,
+      "securityDepositMinor": 15000000,
+      "totalQuotedMinor": 46175000,
+      "currency": "NGN",
+      "status": "pending_approval",
+      "projectNotes": "Night stage lighting test in Warri.",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-01",
+      "userId": "usr-super-admin",
+      "title": "New Abraka Talent Registration Pending Screening",
+      "body": "Emeka Nwosu submitted an editorial photography profile in Abraka for verification review.",
+      "category": "system",
+      "read": false,
+      "link": "/admin/talents",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "ntf-02",
+      "userId": "usr-super-admin",
+      "title": "Partner Equipment Submission Pending Approval (Asaba)",
+      "body": "Anioma Cine Optics Ltd submitted Teradek Bolt 6 LT 1500 in Asaba for catalogue listing.",
+      "category": "rental",
+      "read": false,
+      "link": "/admin/equipment",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    },
+    {
+      "id": "ntf-03",
+      "userId": "usr-client-01",
+      "title": "Deliverable Ready for Client Review",
+      "body": "90s Hero Commercial Master (4K ProRes) on TCS-PRJ-2026-012 is awaiting approval.",
+      "category": "project",
+      "read": false,
+      "link": "/dashboard/projects",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-5b9feec9",
+      "actorUserId": "usr-super-admin",
+      "actorEmail": "admin@studio.thrillz.org",
+      "actorRoles": [
+        "super_admin",
+        "studio_admin"
+      ],
+      "action": "USER_SIGNED_IN",
+      "entityType": "user",
+      "entityId": "usr-super-admin",
+      "summary": "Signed in to super_admin, studio_admin",
+      "createdAt": "2026-11-17T19:16:01.908Z"
+    },
+    {
+      "id": "aud-c0331435",
+      "actorUserId": "usr-super-admin",
+      "actorEmail": "admin@studio.thrillz.org",
+      "actorRoles": [
+        "super_admin",
+        "studio_admin"
+      ],
+      "action": "USER_SIGNED_IN",
+      "entityType": "user",
+      "entityId": "usr-super-admin",
+      "summary": "Signed in to super_admin, studio_admin",
+      "createdAt": "2026-11-17T19:15:42.930Z"
+    },
+    {
+      "id": "aud-01",
+      "actorUserId": "usr-super-admin",
+      "actorEmail": "admin@studio.thrillz.org",
+      "actorRoles": [
+        "super_admin"
+      ],
+      "action": "PHASE_1C_ALIGNED",
+      "entityType": "system",
+      "entityId": "phase-1c",
+      "summary": "Aligned THRiLLZ Creative Studio to master THRiLLZ brand identity and Delta State launch hubs (Asaba, Warri, Abraka, Ughelli).",
+      "createdAt": "2026-11-17T19:15:34.559Z"
+    }
+  ],
+  "serviceLocations": [
+    {
+      "id": "loc-ng-asaba",
+      "city": "Asaba",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "regionLabel": "Primary Launch Market · Capital & Film Hub",
+      "priority": 1,
+      "tier": "primary_launch",
+      "active": true
+    },
+    {
+      "id": "loc-ng-warri",
+      "city": "Warri",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "regionLabel": "Simultaneous Launch Hub · Commercial & Events",
+      "priority": 2,
+      "tier": "simultaneous_launch",
+      "active": true
+    },
+    {
+      "id": "loc-ng-abraka",
+      "city": "Abraka",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "regionLabel": "Supported Expansion · Campus & Retreat Corridor",
+      "priority": 3,
+      "tier": "supported_expansion",
+      "active": true
+    },
+    {
+      "id": "loc-ng-ughelli",
+      "city": "Ughelli",
+      "state": "Delta State",
+      "country": "Nigeria",
+      "regionLabel": "Supported Expansion · Heritage & Regional Growth",
+      "priority": 4,
+      "tier": "supported_expansion",
+      "active": true
+    }
+  ],
+  "serviceCoverage": [
+    {
+      "id": "cov-production-asaba",
+      "divisionSlug": "production",
+      "city": "Asaba",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Active commercial, film & Nollywood-corridor production desk"
+    },
+    {
+      "id": "cov-production-warri",
+      "divisionSlug": "production",
+      "city": "Warri",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Simultaneous production unit & mobile field crew coverage"
+    },
+    {
+      "id": "cov-production-abraka",
+      "divisionSlug": "production",
+      "city": "Abraka",
+      "active": false,
+      "mode": "on_request",
+      "notes": "Location shoots & retreats scoped from Asaba/Warri units"
+    },
+    {
+      "id": "cov-production-ughelli",
+      "divisionSlug": "production",
+      "city": "Ughelli",
+      "active": false,
+      "mode": "on_request",
+      "notes": "Documentary & commercial shoots dispatched by prior booking"
+    },
+    {
+      "id": "cov-creative-strategy-asaba",
+      "divisionSlug": "creative-strategy",
+      "city": "Asaba",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Brand strategy, creative direction & campaign management"
+    },
+    {
+      "id": "cov-creative-strategy-warri",
+      "divisionSlug": "creative-strategy",
+      "city": "Warri",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Commercial campaign development & social strategy"
+    },
+    {
+      "id": "cov-creative-strategy-abraka",
+      "divisionSlug": "creative-strategy",
+      "city": "Abraka",
+      "active": true,
+      "mode": "remote_hybrid",
+      "notes": "Hybrid brand strategy & campus campaign consulting"
+    },
+    {
+      "id": "cov-creative-strategy-ughelli",
+      "divisionSlug": "creative-strategy",
+      "city": "Ughelli",
+      "active": true,
+      "mode": "remote_hybrid",
+      "notes": "Regional brand storytelling & digital campaign planning"
+    },
+    {
+      "id": "cov-talent-asaba",
+      "divisionSlug": "talent",
+      "city": "Asaba",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Availability derived from verified talent stationed in Asaba"
+    },
+    {
+      "id": "cov-talent-warri",
+      "divisionSlug": "talent",
+      "city": "Warri",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Availability derived from verified talent stationed in Warri"
+    },
+    {
+      "id": "cov-talent-abraka",
+      "divisionSlug": "talent",
+      "city": "Abraka",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Supported talent intake & verified campus/creative roster"
+    },
+    {
+      "id": "cov-talent-ughelli",
+      "divisionSlug": "talent",
+      "city": "Ughelli",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Supported talent intake & cultural creator roster"
+    },
+    {
+      "id": "cov-equipment-asaba",
+      "divisionSlug": "equipment",
+      "city": "Asaba",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Availability derived from approved Asaba studio & vendor kits"
+    },
+    {
+      "id": "cov-equipment-warri",
+      "divisionSlug": "equipment",
+      "city": "Warri",
+      "active": true,
+      "mode": "location_derived",
+      "notes": "Availability derived from approved Warri vendor & mobile kits"
+    },
+    {
+      "id": "cov-equipment-abraka",
+      "divisionSlug": "equipment",
+      "city": "Abraka",
+      "active": false,
+      "mode": "on_request",
+      "notes": "Kit dispatch from Asaba/Warri subject to transport schedule"
+    },
+    {
+      "id": "cov-equipment-ughelli",
+      "divisionSlug": "equipment",
+      "city": "Ughelli",
+      "active": false,
+      "mode": "on_request",
+      "notes": "Kit dispatch from Warri/Asaba subject to transport schedule"
+    },
+    {
+      "id": "cov-experiences-asaba",
+      "divisionSlug": "experiences",
+      "city": "Asaba",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Brand activations, pop-ups & event production capacity"
+    },
+    {
+      "id": "cov-experiences-warri",
+      "divisionSlug": "experiences",
+      "city": "Warri",
+      "active": true,
+      "mode": "full_unit",
+      "notes": "Live hospitality, music & commercial experiential staging"
+    },
+    {
+      "id": "cov-experiences-abraka",
+      "divisionSlug": "experiences",
+      "city": "Abraka",
+      "active": true,
+      "mode": "on_request",
+      "notes": "Retreat & campus activation execution via Delta ops team"
+    },
+    {
+      "id": "cov-experiences-ughelli",
+      "divisionSlug": "experiences",
+      "city": "Ughelli",
+      "active": false,
+      "mode": "on_request",
+      "notes": "Expansion activation staging subject to operational capacity"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 620 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#FFFFFF" fill-rule="evenodd">
+    <path d="M38 46H120V68H91V144L67 149V68H38V46Z" />
+    <path d="M134 46H158V83H196V46H220V131L196 133V103H158V136L134 139V46Z" />
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M234 46H273C294 46 303 55 303 68C303 79.5 294 87.5 280 89.5L305 125L281 126L257 91V128L234 130V46ZM257 64V79H271C277 79 281 77 281 71.5C281 66 277 64 271 64H257Z" />
+    <path d="M330 74H354V122H330V74Z" />
+    <path d="M369 46H393V105L430 106.5V125L369 122V46Z" />
+    <path d="M444 46H468V110L505 114.5V133L444 126V46Z" />
+    <path d="M521 46H595V66L550 123H597V148L520 137V117L565 66H521V46Z" />
+  </g>
+  <g transform="translate(342, 42)">
+    <circle cx="0" cy="0" r="23" stroke="#FFFFFF" stroke-width="3.5" fill="none" />
+    <circle cx="0" cy="0" r="21" fill="#F59E0B" />
+    <polygon points="0,-12 2.82,-3.88 11.41,-3.71 4.57,1.48 7.05,9.71 0,4.8 -7.05,9.71 -4.57,1.48 -11.41,-3.71 -2.82,-3.88" fill="#FFFFFF" />
+  </g>
+</svg>

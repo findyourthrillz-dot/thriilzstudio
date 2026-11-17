@@ -1,0 +1,1074 @@
+MASTER BUILD PROMPT: THRiLLZ CREATIVE STUDIO
+
+Production Company & Creative Operations Platform
+
+PROJECT: THRiLLZ CREATIVE STUDIO
+PLATFORM: studio.thrillz.org
+PARENT ECOSYSTEM: THRiLLZ
+PRODUCT TYPE: Creative Production Company Website + Creative Operations Management Platform
+PRIMARY MARKET: Nigeria, with international expansion capability.
+
+⸻
+
+1. PROJECT OVERVIEW
+
+Build a complete, production-oriented web platform for THRiLLZ Creative Studio.
+
+THRiLLZ Creative Studio is a multidisciplinary creative production company that provides creative production, media and strategy, talent management and representation, equipment rentals, production resources, and experiential marketing services.
+
+It is NOT simply a digital marketing agency, portfolio website, talent directory, or equipment rental website.
+
+It is a production company with multiple integrated business divisions and an operational technology platform.
+
+Its core philosophy:
+
+“WE DON’T JUST CREATE IDEAS. WE HAVE THE PEOPLE, RESOURCES AND PRODUCTION CAPABILITIES TO BRING THEM TO LIFE.”
+
+The platform must support the company’s public-facing identity, business development, client acquisition, project management, talent operations, production coordination, equipment management, and administrative functions.
+
+Build a scalable platform that can grow into a fully integrated creative production ecosystem.
+
+IMPORTANT:
+Do not build only a landing page or a collection of static dashboard mockups. Implement actual navigation, functional interfaces, authentication, database integration, permissions, forms, workflows, and operational logic.
+
+2. BRAND IDENTITY AND POSITIONING
+
+Brand name: THRiLLZ Creative Studio.
+
+Brand relationship: An independent operating division within the wider THRiLLZ ecosystem.
+
+Positioning:
+A multidisciplinary creative production company combining creative thinking, production capabilities, talent, technical resources, and experiential execution.
+
+Brand personality:
+
+* Bold.
+* Cinematic.
+* Contemporary.
+* Experimental.
+* Professional.
+* Culturally relevant.
+* Innovative.
+* Premium without being inaccessible.
+
+Visual direction:
+
+Create a premium editorial production aesthetic.
+
+Use:
+
+* Predominantly dark visual foundations.
+* Black, charcoal, off-white and carefully selected accent colours.
+* Strong typography.
+* Cinematic photography.
+* Immersive full-width visual sections where appropriate.
+* Clean editorial layouts.
+* Sophisticated motion and transitions.
+* Generous spacing.
+* Beautifully designed cards, tables and dashboards.
+
+Do not create a generic SaaS template.
+
+Do not make the platform look like a generic advertising agency website.
+
+The visual experience should communicate a serious film, media, production and creative infrastructure company.
+
+Preserve the established THRiLLZ master brand identity. Do not invent an unrelated logo or replace the THRiLLZ identity.
+
+Use an adaptable brand asset system so official logos, fonts, colours and artwork can be supplied later.
+
+3. BUSINESS STRUCTURE: FIVE CORE DIVISIONS
+
+The platform must be organised around five integrated business divisions.
+
+DIVISION 01: PRODUCTION & ENTERTAINMENT
+
+This is the company’s central production division.
+
+Services:
+
+* Film production.
+* Commercial production.
+* Brand films.
+* Music videos.
+* Documentary production.
+* Photography production.
+* Corporate video production.
+* Event filming.
+* Live production.
+* Original content development.
+* Entertainment and intellectual property production.
+
+Required functionality:
+
+* Production service catalogue.
+* Production enquiry forms.
+* Creative brief submission.
+* Project quotation requests.
+* Production project management.
+* Production crew assignment.
+* Production milestones.
+* Deliverables management.
+* Project documentation.
+* Client approvals.
+
+DIVISION 02: CREATIVE MEDIA & STRATEGY
+
+Services:
+
+* Brand strategy.
+* Creative direction.
+* Campaign development.
+* Creative consulting.
+* Social media strategy.
+* Content strategy.
+* Media planning.
+* Digital campaigns.
+* Brand storytelling.
+* Creative communications.
+
+Required functionality:
+
+* Strategy and consulting service catalogue.
+* Campaign enquiry forms.
+* Client briefing.
+* Campaign planning.
+* Creative proposal management.
+* Strategy documents.
+* Campaign progress tracking.
+* Deliverable approval.
+
+DIVISION 03: TALENT MANAGEMENT & REPRESENTATION
+
+Manage and represent selected creative professionals.
+
+Talent categories:
+
+* Artistes and musicians.
+* Actors and performers.
+* Models.
+* Influencers and content creators.
+* Photographers.
+* Videographers.
+* Directors.
+* Designers.
+* Writers.
+* Presenters and hosts.
+* Other creative professionals.
+
+Required functionality:
+
+* Talent registration.
+* Talent application and screening.
+* Talent profile creation.
+* Portfolio uploads.
+* Skills and specialisations.
+* Location and availability.
+* Representation status.
+* Talent contract management.
+* Gig and opportunity listings.
+* Booking requests.
+* Talent assignment.
+* Booking history.
+* Earnings and commission records.
+* Talent dashboard.
+
+Important distinction:
+Differentiate between registered talents, verified talents, represented talents, and independent creative professionals.
+
+Do not automatically classify every registered user as officially represented by the company.
+
+Representation must require administrative approval and an appropriate agreement.
+
+DIVISION 04: EQUIPMENT & PRODUCTION RESOURCES
+
+Support equipment rentals and production resource coordination.
+
+Equipment categories:
+
+* Cameras.
+* Lenses.
+* Lighting.
+* Audio equipment.
+* Video equipment.
+* Grip equipment.
+* Production accessories.
+* Studio equipment.
+* Other production resources.
+
+Required functionality:
+
+* Equipment catalogue.
+* Equipment descriptions and specifications.
+* Equipment images.
+* Rental pricing.
+* Rental duration.
+* Availability calendar.
+* Rental enquiries.
+* Booking requests.
+* Reservation management.
+* Equipment condition records.
+* Equipment handover and return.
+* Damage reporting.
+* Rental history.
+* Equipment owner/vendor management.
+
+Support both company-owned equipment and third-party equipment supplied by approved rental partners.
+
+Equipment availability must be calculated against confirmed bookings and maintenance periods.
+
+Do not allow overlapping confirmed bookings for the same equipment inventory.
+
+DIVISION 05: EXPERIENCES & CREATIVE ACTIVATIONS
+
+Services:
+
+* Brand activations.
+* Experiential marketing.
+* Event conceptualisation.
+* Event production.
+* Entertainment programming.
+* Pop-up experiences.
+* Cultural experiences.
+* Lifestyle experiences.
+* Immersive installations.
+
+Required functionality:
+
+* Experience service catalogue.
+* Event and activation enquiries.
+* Event briefs.
+* Production planning.
+* Venue and supplier coordination.
+* Talent assignment.
+* Crew management.
+* Budget and quotation management.
+* Project timelines.
+* Deliverables and reporting.
+
+4. PLATFORM ARCHITECTURE
+
+Build the platform with two interconnected environments.
+
+A. PUBLIC WEBSITE
+Accessible to everyone.
+
+B. PRIVATE OPERATIONS PLATFORM
+Accessible according to authenticated user roles and permissions.
+
+The public website and private platform must share a consistent design language while providing distinct user experiences.
+
+Suggested routes:
+
+PUBLIC:
+/
+/about
+/services
+/services/production
+/services/creative-strategy
+/services/talent
+/services/equipment
+/services/experiences
+/portfolio
+/portfolio/:slug
+/talent
+/talent/:slug
+/equipment
+/equipment/:slug
+/contact
+/careers
+/auth/login
+/auth/register
+
+PRIVATE:
+/dashboard
+/dashboard/client
+/dashboard/talent
+/dashboard/crew
+/dashboard/equipment
+/dashboard/projects
+/dashboard/bookings
+/dashboard/opportunities
+/dashboard/messages
+/dashboard/documents
+/dashboard/settings
+
+ADMINISTRATION:
+/admin
+/admin/users
+/admin/clients
+/admin/talents
+/admin/projects
+/admin/production
+/admin/equipment
+/admin/rentals
+/admin/bookings
+/admin/opportunities
+/admin/finance
+/admin/contracts
+/admin/content
+/admin/reports
+/admin/settings
+/admin/audit-logs
+
+Use appropriate route guards. Never rely on hiding interface elements alone for access control.
+
+5. USER ROLES AND PERMISSIONS
+
+Implement role-based access control.
+
+USER TYPES:
+
+1. Public visitor.
+2. Registered client.
+3. Registered talent.
+4. Represented talent.
+5. Independent creative professional.
+6. Production crew member.
+7. Equipment owner/vendor.
+8. Project manager.
+9. Creative director.
+10. Production manager.
+11. Finance officer.
+12. Studio administrator.
+13. Super administrator.
+
+Each role must have appropriate permissions.
+
+CLIENT:
+
+* Create and manage enquiries.
+* Submit creative briefs.
+* Request quotations.
+* View assigned projects.
+* Review project progress.
+* Approve deliverables.
+* Access invoices and documents.
+* Communicate with assigned project teams.
+
+TALENT:
+
+* Manage personal profile.
+* Upload portfolio.
+* Update availability.
+* Apply for opportunities.
+* Receive booking requests.
+* View assigned gigs.
+* Manage submitted documents.
+* Review booking history.
+
+CREW:
+
+* Manage professional profile.
+* View assigned productions.
+* Access production schedules.
+* View call sheets.
+* Submit assigned deliverables.
+* Report production issues.
+
+EQUIPMENT VENDOR:
+
+* Register equipment.
+* Submit equipment for approval.
+* Manage availability.
+* Receive rental enquiries.
+* Track reservations and returns.
+
+PROJECT MANAGER:
+
+* Manage assigned projects.
+* Assign crew and talents.
+* Manage milestones.
+* Coordinate deliverables.
+* Update project status.
+
+ADMINISTRATOR:
+
+* Manage operational records.
+* Approve applications.
+* Manage projects, bookings and listings.
+* Review operational reports.
+
+SUPER ADMINISTRATOR:
+
+* Full system configuration.
+* Role and permission management.
+* User administration.
+* Financial configuration.
+* Audit and security oversight.
+
+6. CORE OPERATIONAL MODULES
+
+These modules are essential.
+
+A. CLIENT RELATIONSHIP MANAGEMENT (CRM)
+
+Create a central client management system.
+
+Features:
+
+* Client registration.
+* Organisation profiles.
+* Contact information.
+* Client history.
+* Enquiry tracking.
+* Lead pipeline.
+* Assigned account manager.
+* Notes and internal comments.
+* Project history.
+* Client communication records.
+
+Lead statuses:
+New → Contacted → Qualified → Proposal Sent → Negotiation → Won / Lost.
+
+B. PROJECT MANAGEMENT
+
+Create a central project management module that supports all five divisions.
+
+Every project should have:
+
+* Unique project reference.
+* Project title.
+* Client.
+* Project category.
+* Assigned division.
+* Project manager.
+* Creative brief.
+* Budget.
+* Start date.
+* Target completion date.
+* Project status.
+* Team members.
+* Milestones.
+* Deliverables.
+* Documents.
+* Activity history.
+
+Project statuses:
+Enquiry → Briefing → Proposal → Approved → Pre-production → Production → Post-production → Client Review → Completed.
+
+Allow project managers to configure workflows according to project type.
+
+Include cancellation and on-hold states.
+
+C. PRODUCTION MANAGEMENT
+
+Create a dedicated production workspace.
+
+Features:
+
+* Production schedules.
+* Crew assignment.
+* Talent assignment.
+* Equipment allocation.
+* Locations.
+* Call sheets.
+* Production notes.
+* Shot lists.
+* Production checklists.
+* Daily reports.
+* Media delivery tracking.
+
+Prevent double assignment of resources when confirmed schedules conflict.
+
+D. TALENT MANAGEMENT
+
+Create a dedicated talent database.
+
+Talent profiles should include:
+
+* Name.
+* Profile photograph.
+* Biography.
+* Location.
+* Skills.
+* Specialisations.
+* Experience.
+* Portfolio.
+* Social links.
+* Contact information with appropriate privacy controls.
+* Availability.
+* Representation status.
+* Booking history.
+
+Support administrative talent verification.
+
+Private contact information must not be exposed publicly without appropriate consent.
+
+E. OPPORTUNITY AND GIG MANAGEMENT
+
+Administrators can publish opportunities.
+
+Examples:
+
+* Commercial shoot.
+* Music video.
+* Brand campaign.
+* Event performance.
+* Photography assignment.
+* Acting role.
+* Production crew requirement.
+
+Talents can apply.
+
+The platform must support:
+
+* Applications.
+* Shortlisting.
+* Selection.
+* Assignment.
+* Scheduling.
+* Booking confirmation.
+* Completion.
+* Payment and commission records.
+
+F. EQUIPMENT RENTAL MANAGEMENT
+
+Implement a functioning equipment reservation workflow.
+
+Rental statuses:
+Enquiry → Pending Approval → Quotation → Awaiting Payment → Confirmed → Checked Out → Returned → Completed.
+
+Support:
+
+* Rental duration.
+* Pricing calculations.
+* Availability checking.
+* Security deposit configuration.
+* Equipment condition.
+* Return confirmation.
+* Damage records.
+* Maintenance scheduling.
+
+Never mark an equipment rental as paid or confirmed merely because a user submits a request.
+
+G. FINANCE AND COMMERCIAL MANAGEMENT
+
+Create an administrative financial workspace.
+
+Features:
+
+* Quotations.
+* Invoices.
+* Project budgets.
+* Expense records.
+* Rental charges.
+* Talent fees.
+* Vendor costs.
+* Commission records.
+* Payment status.
+* Revenue reporting.
+
+Currency:
+NGN as the default currency.
+
+Allow other currencies for international clients.
+
+All monetary calculations must use appropriate decimal-safe arithmetic.
+
+Do not implement fabricated payment confirmations.
+
+Keep payment gateway integration configurable until an approved provider is selected.
+
+H. DOCUMENT AND FILE MANAGEMENT
+
+Support:
+
+* Creative briefs.
+* Proposals.
+* Contracts.
+* Invoices.
+* Production documents.
+* Call sheets.
+* Project deliverables.
+* Talent portfolios.
+* Equipment documentation.
+
+Use secure file storage with access-controlled uploads and downloads.
+
+Provide document categorisation, ownership, permissions and timestamps.
+
+I. COMMUNICATION AND NOTIFICATIONS
+
+Implement an internal notification system.
+
+Notify users about:
+
+* New enquiries.
+* Project assignments.
+* Booking requests.
+* Opportunity announcements.
+* Application updates.
+* Schedule changes.
+* Approval requests.
+* Project milestones.
+* Rental updates.
+
+Create an internal activity and communication history.
+
+Prepare an email notification integration layer without hardcoding an unconfigured email provider.
+
+7. PUBLIC WEBSITE EXPERIENCE
+
+The public homepage must communicate the company’s capabilities immediately.
+
+Suggested homepage structure:
+
+1. Cinematic hero section.
+2. Strong headline and positioning statement.
+3. Introduction to THRiLLZ Creative Studio.
+4. Five business divisions.
+5. Featured productions.
+6. Selected creative work.
+7. Featured talent.
+8. Equipment and production capabilities.
+9. Client and collaborator section.
+10. Creative opportunities and talent recruitment.
+11. Contact and project enquiry section.
+12. Footer.
+
+Suggested hero headline:
+
+“IDEAS ARE ONLY THE BEGINNING.”
+
+Supporting text:
+
+“We are a multidisciplinary creative production company bringing brands, stories and experiences to life through production, strategy, talent and creative infrastructure.”
+
+Primary CTA:
+START A PROJECT.
+
+Secondary CTA:
+EXPLORE OUR WORK.
+
+The portfolio must support:
+
+* Video projects.
+* Photography.
+* Commercials.
+* Campaigns.
+* Documentaries.
+* Events.
+* Brand activations.
+* Original productions.
+
+Administrators must be able to publish, edit, categorise and feature portfolio entries.
+
+Build a CMS-style content management interface.
+
+8. DASHBOARD DESIGN
+
+Each user role should have an appropriate dashboard.
+
+CLIENT DASHBOARD:
+
+* Active projects.
+* Pending approvals.
+* Recent communications.
+* Outstanding quotations.
+* Invoices.
+* Project timelines.
+
+TALENT DASHBOARD:
+
+* Profile completion.
+* Verification status.
+* Opportunities.
+* Applications.
+* Upcoming gigs.
+* Booking history.
+* Availability.
+
+CREW DASHBOARD:
+
+* Assigned projects.
+* Upcoming production dates.
+* Call sheets.
+* Tasks.
+* Deliverables.
+
+EQUIPMENT DASHBOARD:
+
+* Registered equipment.
+* Pending approvals.
+* Rental enquiries.
+* Confirmed reservations.
+* Upcoming returns.
+* Maintenance records.
+
+ADMIN DASHBOARD:
+
+* Total clients.
+* Active projects.
+* New enquiries.
+* Pending talent applications.
+* Pending equipment approvals.
+* Upcoming productions.
+* Pending bookings.
+* Revenue summaries.
+* Recent operational activity.
+
+Do not expose confidential financial information to unauthorised roles.
+
+9. TECHNOLOGY STACK AND BACKEND
+
+Use a modern, maintainable architecture.
+
+Frontend:
+
+* React.
+* TypeScript.
+* Vite.
+* Responsive design.
+* Tailwind CSS or a consistent component styling system.
+* Reusable UI components.
+* Modular feature architecture.
+
+Backend:
+
+* Supabase.
+* PostgreSQL.
+* Supabase Auth.
+* Supabase Storage.
+* Supabase Row Level Security.
+* Supabase Edge Functions or secure server-side API endpoints where appropriate.
+
+Hosting:
+
+* Hostinger Web Apps (Node.js).
+* Deployment through the connected GitHub repository.
+* Production domain: studio.thrillz.org.
+
+IMPORTANT EXISTING ECOSYSTEM CONTEXT:
+
+THRiLLZ already has an existing platform at thrillz.org.
+
+Its established infrastructure includes:
+
+* Supabase backend.
+* PostgreSQL database.
+* Supabase authentication.
+* Hostinger hosting.
+* GitHub-connected deployment.
+* Google Maps free-tier integration.
+
+Treat THRiLLZ Creative Studio as a separate application with its own operational boundaries.
+
+Do not modify, overwrite, or break the existing thrillz.org application.
+
+If the existing Supabase project is intended to be shared, isolate studio data using dedicated tables, namespaces where appropriate, strict role-based policies, and clearly defined ownership.
+
+Do not assume existing database tables or authentication metadata without inspecting the available schema.
+
+Reuse existing infrastructure only where compatibility and permissions have been verified.
+
+Keep shared ecosystem integrations behind clearly defined interfaces.
+
+Do not duplicate or expose THRiLLZ platform credentials.
+
+Create an environment variable template.
+
+Never hardcode API keys, service-role credentials, passwords or secrets in frontend code.
+
+10. DATABASE DESIGN
+
+Design a relational PostgreSQL schema.
+
+At minimum, consider these entities:
+
+* profiles
+* organisations
+* user_roles
+* role_permissions
+* clients
+* client_contacts
+* enquiries
+* creative_briefs
+* service_categories
+* services
+* projects
+* project_members
+* project_milestones
+* project_tasks
+* deliverables
+* production_schedules
+* production_locations
+* crew_assignments
+* call_sheets
+* talents
+* talent_skills
+* talent_portfolios
+* talent_representations
+* talent_contracts
+* opportunities
+* opportunity_applications
+* talent_bookings
+* equipment
+* equipment_categories
+* equipment_owners
+* equipment_availability
+* rental_requests
+* rental_bookings
+* rental_transactions
+* equipment_maintenance
+* quotations
+* invoices
+* payments
+* expenses
+* commissions
+* documents
+* notifications
+* messages
+* activity_logs
+* portfolio_projects
+* portfolio_categories
+* content_pages
+* system_settings
+
+Use appropriate:
+
+* Primary keys.
+* Foreign keys.
+* Unique constraints.
+* Indexes.
+* Created and updated timestamps.
+* Referential integrity.
+* Status constraints.
+* Audit trails.
+
+Create versioned SQL migrations.
+
+Implement Row Level Security policies for all sensitive tables.
+
+Ensure users can only access records they own or are explicitly authorised to access.
+
+Administrative privileges must be enforced server-side.
+
+Do not trust user-submitted role names or client-side permission checks.
+
+11. SECURITY AND DATA PROTECTION
+
+Security is a core requirement, not a later enhancement.
+
+Implement:
+
+* Secure authentication.
+* Role-based access control.
+* Row Level Security.
+* Server-side input validation.
+* File upload validation.
+* Secure document access.
+* Rate limiting where appropriate.
+* Audit logging.
+* Session management.
+* Secure error handling.
+* Protection against unauthorised record access.
+* Protection against privilege escalation.
+* Safe handling of personal information.
+
+Do not expose sensitive talent information or client records publicly.
+
+Do not store payment card information.
+
+Do not expose Supabase service-role keys in browser bundles.
+
+Use least-privilege database policies.
+
+12. USER EXPERIENCE AND RESPONSIVENESS
+
+The platform must work properly on:
+
+* Desktop.
+* Laptop.
+* Tablet.
+* Mobile phones.
+
+Prioritise mobile usability for talents and crew members who may access the platform while working on location.
+
+Implement:
+
+* Responsive navigation.
+* Mobile-friendly tables and dashboards.
+* Accessible forms.
+* Clear loading states.
+* Empty states.
+* Success and error feedback.
+* Confirmation dialogs for destructive operations.
+* Search, filtering and pagination where needed.
+
+Avoid unnecessary animations that affect performance.
+
+13. LOCALISATION AND BUSINESS SETTINGS
+
+Default operating country: Nigeria.
+
+Default currency: NGN.
+
+Default timezone: Africa/Lagos.
+
+Support:
+
+* Nigerian phone number formats.
+* International phone numbers.
+* Nigerian addresses.
+* Multiple cities.
+* International clients.
+* Configurable tax and commercial settings.
+
+Do not hardcode Delta State or any other single location as the company’s permanent operating boundary.
+
+Allow administrators to configure service locations.
+
+14. DEVELOPMENT PHASES
+
+Build the platform progressively.
+
+Do not attempt to implement every advanced module in one uncontrolled generation.
+
+PHASE 1 — FOUNDATION AND PUBLIC PRESENCE
+
+* Project architecture.
+* Brand system.
+* Public website.
+* Service divisions.
+* Portfolio.
+* Contact forms.
+* Authentication.
+* User profiles.
+* Role and permission foundation.
+* Database migrations.
+* Admin foundation.
+
+PHASE 2 — BUSINESS OPERATIONS
+
+* CRM.
+* Client dashboard.
+* Enquiry management.
+* Creative briefs.
+* Quotations.
+* Project management.
+* Milestones.
+* Deliverables.
+* Document management.
+
+PHASE 3 — CREATIVE OPERATIONS
+
+* Talent registration.
+* Talent verification.
+* Representation management.
+* Opportunities.
+* Applications.
+* Talent bookings.
+* Production crew management.
+* Production scheduling.
+
+PHASE 4 — EQUIPMENT AND EXPERIENCES
+
+* Equipment catalogue.
+* Vendor management.
+* Rental requests.
+* Availability.
+* Rental bookings.
+* Equipment handover and returns.
+* Experiential production management.
+
+PHASE 5 — FINANCE AND ADVANCED OPERATIONS
+
+* Invoicing.
+* Expense tracking.
+* Payment integration.
+* Commission calculations.
+* Revenue reporting.
+* Notifications.
+* Operational analytics.
+* Advanced permissions.
+
+15. IMPLEMENTATION AND QUALITY CONTROL RULES
+
+Follow these rules throughout development:
+
+1. Inspect the existing repository before making architectural decisions if an existing codebase is provided.
+2. Do not overwrite existing working functionality.
+3. Do not create a completely new application architecture without first checking the available project structure.
+4. Build modular, maintainable code.
+5. Separate UI components, services, database access and business logic.
+6. Use reusable components and consistent design tokens.
+7. Do not leave dead buttons, fake links or decorative forms pretending to perform operations.
+8. Do not present mock data as live production data.
+9. If backend credentials are unavailable, clearly identify what cannot yet be connected. Build the integration layer and provide the exact setup instructions.
+10. Never fabricate payment confirmations, bookings, approvals or completed transactions.
+11. Validate critical business operations server-side.
+12. Implement database migrations and security policies alongside the features that require them.
+13. Add meaningful loading, error and empty states.
+14. Test every important user journey.
+15. Fix TypeScript errors, broken imports, build errors and runtime exceptions before considering a phase complete.
+16. Do not introduce unnecessary dependencies.
+17. Do not make unrelated changes to other THRiLLZ applications.
+18. Keep all deployment configuration compatible with the intended Hostinger Node.js environment.
+19. Keep development and production environment variables separate.
+20. Document every external integration that requires configuration.
+
+16. REQUIRED USER JOURNEY TESTS
+
+Before declaring a phase complete, verify the following workflows.
+
+CLIENT:
+Visitor → Enquiry → Account Registration → Creative Brief → Proposal → Project Approval → Project Dashboard → Deliverable Review → Completion.
+
+TALENT:
+Registration → Profile Creation → Application → Administrative Verification → Opportunity Application → Selection → Booking → Completed Gig.
+
+EQUIPMENT:
+Equipment Registration → Administrative Approval → Rental Enquiry → Availability Check → Quotation → Payment Verification → Reservation → Handover → Return.
+
+PRODUCTION:
+Project Approval → Production Planning → Crew Assignment → Talent Assignment → Equipment Allocation → Call Sheet → Production → Deliverables → Client Approval.
+
+ADMIN:
+Login → Dashboard → Enquiry Review → Assignment → Project Management → Financial Records → Reporting.
+
+Verify both successful and unsuccessful permission scenarios.
+
+17. REQUIRED DELIVERABLES
+
+At each development phase, provide:
+
+1. Working application code.
+2. Updated project structure.
+3. Database migrations.
+4. Row Level Security policies.
+5. Environment variable documentation.
+6. Functional feature summary.
+7. Known limitations.
+8. Testing results.
+9. Deployment instructions.
+10. Outstanding tasks for the next phase.
+
+Maintain a DEVELOPMENT_STATUS.md file documenting completed features, incomplete features, known bugs, database changes and next steps.
+
+Maintain a README.md containing installation, configuration and deployment instructions.
+
+18. FIRST EXECUTION INSTRUCTION
+
+Begin with a comprehensive architecture and implementation assessment.
+
+First:
+
+* Inspect the repository.
+* Identify the existing framework and dependencies.
+* Identify the available Supabase configuration.
+* Identify existing components and design assets.
+* Establish the application architecture.
+* Establish the database design.
+* Identify security requirements.
+* Establish the implementation sequence.
+
+Then begin PHASE 1.
+
+Do not stop after presenting an architecture proposal. Implement Phase 1 immediately after the assessment.
+
+Build a functioning foundation with a complete public-facing website, authentication foundation, protected dashboard structure, database integration and initial administration capabilities.
+
+At the end, provide a precise report of what is actually implemented and what still requires configuration.
+
+The objective is to create a real, scalable creative production management platform for THRiLLZ Creative Studio — not a visual prototype.
