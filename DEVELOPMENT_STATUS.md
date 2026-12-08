@@ -1,6 +1,6 @@
 # THRiLLZ Creative Studio — Development Status
 
-**Current Phase**: Phase 1C (Master Brand Alignment, Ecosystem Integration & Geographical Correction)  
+**Current Phase**: Phase 1D (Shared THRiLLZ Supabase Auth & Security Migration Complete; Ready for Phase 2)  
 **Target Domain**: `studio.thrillz.org`  
 **Parent Ecosystem**: `https://thrillz.org`  
 **Default Localisation**: Asaba, Delta State, Nigeria · `NGN` · `Africa/Lagos`
@@ -14,25 +14,28 @@
   - Removed Lagos defaults across seed records, onboarding forms, enquiries, vendor listings, CMS defaults, and SQL defaults.
   - Established launch-city hierarchy: **1. Asaba** (Primary), **2. Warri** (Simultaneous), **3. Abraka** (Supported Expansion), **4. Ughelli** (Supported Expansion).
   - Live division-by-city service coverage matrix (`GET /api/public/coverage` & `PATCH /api/admin/settings/coverage`), dynamically deriving Talent and Equipment availability from verified talent and approved inventory locations while allowing Admin expansion to additional cities.
-- **Public Website & Ecosystem Intake**:
-  - Complete public routes (`/`, `/about`, `/services`, `/services/:slug`, `/portfolio`, `/portfolio/:slug`, `/talent`, `/talent/:slug`, `/equipment`, `/equipment/:slug`, `/careers`, `/contact`) with Delta State launch-city filters.
-  - Validated Project Enquiry intake supporting Nigeria/international phones and direct flagging for existing `thrillz.org` listed businesses (`isThrillzBusiness`, `thrillzBusinessName`).
-- **Authentication, RBAC & Operations**:
-  - Real server-side PBKDF2 password hashing and HMAC-SHA256 HTTP-only session cookies (`server/auth.ts`), plus nullable `thrillz_user_id` / `thrillz_business_id` / `thrillz_partner_id` ecosystem bridge slots.
-  - Role-enforced private workspace (`/dashboard/*`) and administration console (`/admin/*`) with city filters, rental overlap conflict rejection (`409 Conflict`), audit logging, and ecosystem readiness monitoring.
-- **Database Schema & RLS**:
-  - Versioned SQL migrations `supabase/migrations/0001_phase1_foundation.sql`, `0002_rls_policies.sql`, and additive `0003_phase1c_ecosystem_alignment.sql`.
+- **Shared THRiLLZ Supabase Authentication & Studio Role Isolation**:
+  - Replaced legacy PBKDF2-SHA512 password hashing and HMAC-SHA256 cookie sessions with `@supabase/supabase-js` authentication pointing to the **existing `thrillz.org` Supabase project** (`src/lib/supabase.ts`, `src/context/AuthContext.tsx`, `src/pages/auth/AuthPages.tsx`).
+  - Removed `/api/auth/login`, `/api/auth/register`, `SESSION_SECRET`, and `passwordHash` fields from `data/studio-db.json` (migrated to schema `1d-supabase-auth` with `isSeedDemo: true` markers).
+  - Server verifies every Bearer token via `supabase.auth.getUser(token)` (`server/auth.ts`, `server/supabaseStatus.ts`), never trusting unverified JWT claims or client-supplied user/role values.
+  - Strictly isolates Studio roles from parent `thrillz.org` roles via `server/authResolution.ts`, `/api/auth/onboarding`, `/auth/onboarding`, verified-email linking guards, seed-account hijacking blocks, and last-`super_admin` retention enforcement.
+  - Added complete password recovery, callback handling, email verification resend, and expired-session refresh-and-redirect flows (`/auth/forgot-password`, `/auth/reset-password`, `/auth/callback`, `/auth/onboarding`).
+- **Database Schema & Comprehensive RLS**:
+  - Additive migrations `supabase/migrations/0001_phase1_foundation.sql`, `0002_rls_policies.sql`, `0003_phase1c_ecosystem_alignment.sql`, and `0004_shared_supabase_auth_and_rls.sql`.
+  - Migration `0004` adds `auth_user_id` / `email_verified_at` / `auth_linked_at` to `studio_profiles`, updates `studio_current_profile_id()` and `studio_has_role()` to resolve via `auth.uid()`, adds `studio_onboard_authenticated_user(...)`, enforces column-level protection triggers (`studio_profiles`, `studio_talents`), fixes `studio_projects_select`, and enables RLS across all `studio_*` tables without altering any `thrillz.org` tables or policies.
 - **Automated Unit Tests**:
-  - `src/shared/domain.test.ts` validating RBAC, Nigerian/intl phone validation, decimal-safe NGN kobo math, equipment overlap conflict rejection, Delta State launch-city priority ordering, and dynamic division-city coverage evaluation.
+  - `src/shared/domain.test.ts` and `server/authResolution.test.ts` (13 unit tests total) validating Bearer token parsing, Studio role isolation, email-verified linking, seed-hijack protection, RBAC, NGN kobo math, phone validation, equipment overlap rejection, and Delta launch-city coverage.
 
-## Pending Configuration (External Credentials & Parent Repo Access)
+## Pending Rollout Steps (External Operations)
 
-- **Supabase Live Connection**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` are currently unset in `.env`. Runtime uses the local persistent JSON store (`data/studio-db.json` with automatic Phase 1C schema migration) and reports real status in `/admin/settings`.
-- **Parent `thrillz.org` Schema Inspection**: Direct cross-app reads/writes on parent bookings, business tables, and `THRiLLZ TRAIL` require parent repository/Supabase access and shared JWT settings.
+- **Apply Migration `0004` to Shared `thrillz.org` Supabase Database**: Run `supabase/migrations/0004_shared_supabase_auth_and_rls.sql` against the existing `thrillz.org` Supabase database via Supabase CLI or SQL Editor.
+- **Supabase Auth Redirect URLs**: Add `https://studio.thrillz.org/auth/callback` and `https://studio.thrillz.org/auth/reset-password` (plus local dev URLs as needed) in Supabase **Authentication -> URL Configuration** without removing `thrillz.org` URLs.
+- **Operational Persistence Migration**: While authentication now validates live against Supabase Auth, operational Studio collections (`projects`, `enquiries`, `rentals`, `talents`, `equipment`) still persist in `data/studio-db.json` until the Phase 2 server Postgres repository adapter is wired.
+- **Parent `thrillz.org` Schema Inspection**: Direct cross-app reads/writes on parent bookings, business tables, and `THRiLLZ TRAIL` require parent repository/Supabase access.
 
 ## Next Phase Tasks (Phase 2–5 Roadmap)
 
-- Phase 2: Full quotation builder, PDF brief/proposal generation, milestone & task boards, document storage buckets.
+- Phase 2: Full Postgres/Supabase operational adapter, quotation builder, PDF brief/proposal generation, milestone & task boards, document storage buckets.
 - Phase 3: Production call sheet generator, crew & talent conflict-checked scheduling matrix.
 - Phase 4: Equipment handover/return condition inspection checklists and damage ledger.
 - Phase 5: Automated NGN/multi-currency invoicing, payment gateway webhooks, commission settlements, and financial analytics.

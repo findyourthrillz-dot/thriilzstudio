@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { StudioAppProvider } from './context/StudioAppContext';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 
@@ -10,15 +11,23 @@ import { PortfolioDetailPage, PortfolioPage } from './pages/public/PortfolioPage
 import { TalentDirectoryPage, TalentProfilePage } from './pages/public/TalentPages';
 import { EquipmentCataloguePage, EquipmentDetailPage } from './pages/public/EquipmentPages';
 import { CareersPage, ContactPage } from './pages/public/ContactAndCareersPages';
-import { LoginPage, RegisterPage } from './pages/auth/AuthPages';
+import {
+  AuthCallbackPage,
+  ForgotPasswordPage,
+  LoginPage,
+  RegisterPage,
+  ResetPasswordPage,
+  StudioOnboardingPage,
+} from './pages/auth/AuthPages';
 import { DashboardWorkspace } from './pages/dashboard/DashboardPages';
 import { AdminConsole } from './pages/admin/AdminPages';
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+      <StudioAppProvider>
+        <BrowserRouter>
+          <Routes>
           {/* Public Website Routes */}
           <Route
             path="/"
@@ -129,6 +138,38 @@ export default function App() {
             element={
               <PublicLayout>
                 <RegisterPage />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/auth/forgot-password"
+            element={
+              <PublicLayout>
+                <ForgotPasswordPage />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/auth/reset-password"
+            element={
+              <PublicLayout>
+                <ResetPasswordPage />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/auth/callback"
+            element={
+              <PublicLayout>
+                <AuthCallbackPage />
+              </PublicLayout>
+            }
+          />
+          <Route
+            path="/auth/onboarding"
+            element={
+              <PublicLayout>
+                <StudioOnboardingPage />
               </PublicLayout>
             }
           />
@@ -274,8 +315,9 @@ export default function App() {
           />
 
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+          </Routes>
+        </BrowserRouter>
+      </StudioAppProvider>
     </AuthProvider>
   );
 }

@@ -14,7 +14,6 @@ import {
   isValidNigerianOrIntlPhone,
   matchesCityFilter,
   resolveLaunchCityPriority,
-  SELF_REGISTRATION_ROLES,
 } from '../src/shared/domain';
 import type {
   ApprovalStatus,
@@ -31,17 +30,12 @@ import type {
   UserRole,
 } from '../src/shared/types';
 import {
-  clearSessionCookie,
-  hashPassword,
-  parseCookies,
+  attachSupabaseAuth,
   requireAuth,
   requirePermission,
-  SESSION_COOKIE_NAME,
-  setSessionCookie,
-  verifyPassword,
-  verifySessionToken,
   type AuthenticatedRequest,
 } from './auth';
+import { buildOnboardedStudioUser, validateAssignableStudioRoles } from './authResolution';
 import { appendAuditLog, loadDb, sanitizeUser, saveDb } from './store';
 import { getIntegrationStatus } from './supabaseStatus';
 import { getEcosystemBridgeStatus } from './services/ecosystemBridge';
@@ -83,19 +77,8 @@ function slugify(value: string): string {
 export function createApiRouter() {
   const router = express.Router();
 
-  // Attach authenticated user from signed HTTP-only cookie if valid
-  router.use((req: AuthenticatedRequest, _res, next) => {
-    const cookies = parseCookies(req.headers.cookie);
-    const payload = verifySessionToken(cookies[SESSION_COOKIE_NAME]);
-    if (payload) {
-      const db = loadDb();
-      const user = db.users.find((u) => u.id === payload.userId && u.status === 'active');
-      if (user) {
-        req.currentUser = sanitizeUser(user);
-      }
-    }
-    next();
-  });
+  // Verify Supabase Auth Bearer token (`auth.getUser(token)`) on every request
+  router.use(attachSupabaseAuth);
 
   router.get('/health', (_req, res) => {
     res.json({
@@ -357,7 +340,7 @@ export function createApiRouter() {
         id: `ntf-${crypto.randomUUID().slice(0, 8)}`,
         userId: admin.id,
         title: `New Studio Enquiry (${reference}) · ${record.city}`,
-        body: `${record.fullName} (${record.organisationName}) enquired under ${record.divisionSlug}${record.isThrillzBusiness ? ' [THRiLLZ Ecosystem Business]' : ''}.`,
+        body: `${record.fullName} (${record.organisationName}) enquired under ${record.divisionSlug}${record.isThrillzBusiness ? ' [THRiLLZ UNIVERSE Business]' : ''}.`,
         category: 'enquiry',
         read: false,
         link: '/admin/clients',
@@ -492,189 +475,163 @@ export function createApiRouter() {
   });
 
   // --------------------------------------------------------------------------
-  // AUTHENTICATION ROUTES
+  // SHARED SUPABASE AUTHENTICATION & STUDIO ONBOARDING ROUTES
+  // Legacy PBKDF2 password login/registration routes intentionally removed.
   // --------------------------------------------------------------------------
   router.get('/auth/me', (req: AuthenticatedRequest, res) => {
-    res.json({ user: req.currentUser || null });
-  });
-
-  router.post('/auth/login', (req: Request, res: Response) => {
-    const ipKey = `login:${req.ip || 'local'}`;
-    if (!checkRateLimit(ipKey, 30, 60_000)) {
-      res.status(429).json({ error: 'Too many login attempts. Please wait a minute.' });
+    const sys = getIntegrationStatus();
+    if (req.authFailure) {
+      res.status(req.authFailure.status).json({
+        user: null,
+        error: req.authFailure.error,
+        code: req.authFailure.code,
+        supabaseAuthReady: sys.supabaseAuthReady,
+      });
       return;
     }
 
-    const { email, password } = req.body ?? {};
-    if (typeof email !== 'string' || typeof password !== 'string') {
-      res.status(400).json({ error: 'Email and password are required.' });
+    if (!req.supabaseIdentity) {
+      res.json({
+        user: null,
+        onboardingRequired: false,
+        supabaseAuthReady: sys.supabaseAuthReady,
+      });
+      return;
+    }
+
+    const meta = req.supabaseIdentity.userMetadata || {};
+    const draft =
+      typeof meta.studio_onboarding === 'object' && meta.studio_onboarding !== null
+        ? (meta.studio_onboarding as Record<string, unknown>)
+        : null;
+
+    res.json({
+      user: req.currentUser || null,
+      onboardingRequired: !req.currentUser,
+      hasMetadataDraft: Boolean(
+        draft && typeof draft.phone === 'string' && typeof draft.fullName === 'string'
+      ),
+      authIdentity: {
+        id: req.supabaseIdentity.id,
+        email: req.supabaseIdentity.email,
+        emailConfirmed: req.supabaseIdentity.emailConfirmed,
+        fullName:
+          (typeof draft?.fullName === 'string' && draft.fullName) ||
+          (typeof meta.full_name === 'string' && meta.full_name) ||
+          '',
+      },
+      supabaseAuthReady: sys.supabaseAuthReady,
+    });
+  });
+
+  router.post('/auth/onboarding', (req: AuthenticatedRequest, res: Response) => {
+    const ipKey = `onboard:${req.ip || 'local'}`;
+    if (!checkRateLimit(ipKey, 20, 60_000)) {
+      res.status(429).json({ error: 'Too many onboarding requests. Please wait a minute.' });
+      return;
+    }
+
+    if (req.authFailure) {
+      res.status(req.authFailure.status).json({
+        error: req.authFailure.error,
+        code: req.authFailure.code,
+      });
+      return;
+    }
+
+    if (!req.supabaseIdentity) {
+      res.status(401).json({
+        error: 'Valid Supabase Auth session required to provision your Studio workspace.',
+        code: 'authentication_required',
+      });
+      return;
+    }
+
+    // Idempotent: if user is already matched or safely linked, return existing Studio profile
+    if (req.currentUser) {
+      res.json({ user: req.currentUser, alreadyOnboarded: true });
       return;
     }
 
     const db = loadDb();
-    const user = db.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-    if (!user || !verifyPassword(password, user.passwordHash)) {
-      res.status(401).json({ error: 'Invalid email or password.' });
-      return;
-    }
-    if (user.status !== 'active') {
-      res.status(403).json({ error: 'Account is suspended. Contact studio administration.' });
-      return;
-    }
-
-    setSessionCookie(res, user.id);
-    appendAuditLog(
-      db,
-      { id: user.id, email: user.email, roles: user.roles },
-      'USER_SIGNED_IN',
-      'user',
-      user.id,
-      `Signed in to ${user.roles.join(', ')}`
+    const slugSet = new Set(db.talents.map((t) => t.slug));
+    const built = buildOnboardedStudioUser(
+      req.supabaseIdentity,
+      req.body ?? {},
+      db.users,
+      slugSet
     );
-    saveDb(db);
-    res.json({ user: sanitizeUser(user) });
-  });
 
-  router.post('/auth/register', (req: Request, res: Response) => {
-    const {
-      fullName,
-      email,
-      password,
-      phone,
-      city,
-      state,
-      country,
-      organisationName,
-      thrillzUserId,
-      accountType,
-      talentCategory,
-    } = req.body ?? {};
-
-    if (
-      typeof fullName !== 'string' ||
-      fullName.trim().length < 2 ||
-      typeof email !== 'string' ||
-      !isValidEmail(email) ||
-      typeof password !== 'string' ||
-      password.length < 8 ||
-      typeof phone !== 'string' ||
-      !isValidNigerianOrIntlPhone(phone)
-    ) {
-      res.status(400).json({
-        error:
-          'Valid full name, email, password (8+ chars), and Nigerian or international phone are required.',
-      });
+    if (!built.ok) {
+      res.status(built.httpStatus).json({ error: built.error });
       return;
     }
 
-    if (typeof accountType !== 'string' || !SELF_REGISTRATION_ROLES.includes(accountType as UserRole)) {
-      res.status(403).json({
-        error: 'Invalid or privileged account type requested. Registration restricted to public onboarding roles.',
-      });
-      return;
-    }
-
-    const db = loadDb();
-    const normalizedEmail = email.trim().toLowerCase();
-    if (db.users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
-      res.status(409).json({ error: 'An account with this email already exists.' });
-      return;
-    }
-
-    const now = new Date().toISOString();
-    const userId = `usr-${crypto.randomUUID().slice(0, 8)}`;
-    const role = accountType as UserRole;
-    const resolvedCity = typeof city === 'string' && city.trim() ? city.trim() : DEFAULT_LAUNCH_CITY;
-    const resolvedState = typeof state === 'string' && state.trim() ? state.trim() : DEFAULT_LAUNCH_STATE;
-
-    const newUser = {
-      id: userId,
-      email: normalizedEmail,
-      fullName: fullName.trim(),
-      phone: phone.trim(),
-      city: resolvedCity,
-      state: resolvedState,
-      country: typeof country === 'string' && country.trim() ? country.trim() : 'Nigeria',
-      organisationName:
-        typeof organisationName === 'string' && organisationName.trim()
-          ? organisationName.trim()
-          : undefined,
-      thrillzUserId:
-        typeof thrillzUserId === 'string' && thrillzUserId.trim() ? thrillzUserId.trim() : undefined,
-      roles: [role],
-      status: 'active' as const,
-      passwordHash: hashPassword(password),
-      createdAt: now,
-    };
-
+    const { user: newUser, talentDraft, role } = built;
     db.users.push(newUser);
-
-    if (role === 'registered_talent' || role === 'independent_creative') {
-      const repStatus: TalentRepresentationStatus =
-        role === 'independent_creative' ? 'independent' : 'registered';
-      const baseSlug = slugify(newUser.fullName) || userId;
-      const slug = db.talents.some((t) => t.slug === baseSlug)
-        ? `${baseSlug}-${userId.slice(-4)}`
-        : baseSlug;
-
-      db.talents.unshift({
-        id: `tal-${crypto.randomUUID().slice(0, 8)}`,
-        slug,
-        userId,
-        displayName: newUser.fullName,
-        category:
-          typeof talentCategory === 'string' && talentCategory.trim()
-            ? talentCategory.trim()
-            : 'Creative Professional',
-        representationStatus: repStatus,
-        verified: false,
-        city: newUser.city,
-        state: newUser.state,
-        country: newUser.country,
-        bio: 'Profile registered. Complete portfolio highlights and submit for studio verification.',
-        skills: [],
-        experienceYears: 1,
-        availabilityStatus: 'available',
-        portfolioHighlights: [],
-        socialLinks: [],
-        featured: false,
-        email: newUser.email,
-        phone: newUser.phone,
-        currency: 'NGN',
-        agreementSigned: false,
-      });
+    if (talentDraft) {
+      db.talents.unshift(talentDraft);
     }
 
     db.notifications.unshift({
       id: `ntf-${crypto.randomUUID().slice(0, 8)}`,
-      userId,
+      userId: newUser.id,
       title: 'Welcome to THRiLLZ Creative Studio',
       body:
         role === 'registered_talent'
           ? 'Your talent profile is registered. Complete your portfolio for administrative verification.'
-          : 'Your studio workspace is ready.',
+          : 'Your THRiLLZ Studio workspace is ready.',
       category: 'system',
       read: false,
       link: '/dashboard',
-      createdAt: now,
+      createdAt: newUser.createdAt,
     });
 
     appendAuditLog(
       db,
-      { id: userId, email: normalizedEmail, roles: [role] },
-      'USER_REGISTERED',
+      { id: newUser.id, email: newUser.email, roles: newUser.roles },
+      'USER_ONBOARDED_SUPABASE',
       'user',
-      userId,
-      `Self-registered as ${role} (${resolvedCity})`
+      newUser.id,
+      `Provisioned Studio role [${role}] for Supabase user ${newUser.id} (${newUser.city})`
     );
     saveDb(db);
 
-    setSessionCookie(res, userId);
-    res.status(201).json({ user: sanitizeUser(newUser) });
+    res.status(201).json({ user: sanitizeUser(newUser), alreadyOnboarded: false });
   });
 
-  router.post('/auth/logout', (_req, res) => {
-    clearSessionCookie(res);
+  router.post('/auth/audit-event', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+    const user = req.currentUser!;
+    const rawEvent = typeof req.body?.event === 'string' ? req.body.event : '';
+    const allowedEvents: Record<string, { action: string; summary: string }> = {
+      signed_in: {
+        action: 'USER_SIGNED_IN_SUPABASE',
+        summary: `Verified Supabase session sign-in (${user.roles.join(', ')})`,
+      },
+      password_updated: {
+        action: 'USER_PASSWORD_UPDATED',
+        summary: 'Completed Supabase Auth password recovery / update',
+      },
+      signed_out: {
+        action: 'USER_SIGNED_OUT',
+        summary: 'Signed out of Studio session',
+      },
+    };
+    const mapped = allowedEvents[rawEvent];
+    if (!mapped) {
+      res.status(400).json({ error: 'Unsupported audit event.' });
+      return;
+    }
+    const db = loadDb();
+    appendAuditLog(
+      db,
+      { id: user.id, email: user.email, roles: user.roles },
+      mapped.action,
+      'user',
+      user.id,
+      mapped.summary
+    );
+    saveDb(db);
     res.json({ ok: true });
   });
 
@@ -757,7 +714,8 @@ export function createApiRouter() {
     if (typeof organisationName === 'string') {
       stored.organisationName = organisationName.trim() || undefined;
     }
-    if (typeof thrillzUserId === 'string') {
+    // Once bound to a verified Supabase Auth ID, thrillzUserId remains server-controlled
+    if (!stored.authUserId && typeof thrillzUserId === 'string') {
       stored.thrillzUserId = thrillzUserId.trim() || undefined;
     }
 
@@ -1380,9 +1338,9 @@ export function createApiRouter() {
 
   router.patch('/admin/users/:id/roles', requirePermission('admin:users'), (req: AuthenticatedRequest, res) => {
     const actor = req.currentUser!;
-    const { roles } = req.body ?? {};
-    if (!Array.isArray(roles) || roles.length === 0) {
-      res.status(400).json({ error: 'At least one valid role is required.' });
+    const validatedRoles = validateAssignableStudioRoles(req.body?.roles);
+    if (!validatedRoles) {
+      res.status(400).json({ error: 'At least one valid Studio role is required.' });
       return;
     }
     const db = loadDb();
@@ -1391,7 +1349,15 @@ export function createApiRouter() {
       res.status(404).json({ error: 'User not found.' });
       return;
     }
-    target.roles = roles as UserRole[];
+    if (
+      target.roles.includes('super_admin') &&
+      !validatedRoles.includes('super_admin') &&
+      db.users.filter((u) => u.status === 'active' && u.roles.includes('super_admin')).length <= 1
+    ) {
+      res.status(400).json({ error: 'Cannot remove super_admin from the last active Super Administrator.' });
+      return;
+    }
+    target.roles = validatedRoles;
     appendAuditLog(
       db,
       { id: actor.id, email: actor.email, roles: actor.roles },

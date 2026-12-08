@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Bookmark, Calendar, CheckCircle2 } from 'lucide-react';
 import { DELTA_LAUNCH_CITIES } from '../../config/ecosystem';
+import { useStudioApp } from '../../context/StudioAppContext';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { calculateRentalQuote, formatCurrency, hasDateRangeOverlap } from '../../shared/domain';
@@ -18,46 +19,46 @@ const EQUIPMENT_CATEGORIES = [
   'Grip Equipment',
 ];
 
-const CITY_FILTERS = ['All Cities', ...DELTA_LAUNCH_CITIES.map((c) => c.city)];
+const CITY_FILTERS = ['All Delta', ...DELTA_LAUNCH_CITIES.map((c) => c.city)];
 
 export function EquipmentCataloguePage() {
+  const { selectedCity, setSelectedCity, isSaved, toggleSaved } = useStudioApp();
   const [items, setItems] = useState<EquipmentItem[]>([]);
   const [category, setCategory] = useState('All');
-  const [cityFilter, setCityFilter] = useState('All Cities');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
     api
-      .getPublicEquipment(category, cityFilter === 'All Cities' ? undefined : cityFilter)
+      .getPublicEquipment(category, selectedCity === 'All Delta' ? undefined : selectedCity)
       .then((res) => setItems(res.items))
       .finally(() => setLoading(false));
-  }, [category, cityFilter]);
+  }, [category, selectedCity]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-16 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-3xl space-y-4">
+        <div className="max-w-3xl space-y-3">
           <p className="text-xs font-mono text-[#FF4D00]">Division 04 · Delta State Equipment Vault</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-balance">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             Cinema Packages &amp; Production Resources
           </h1>
-          <p className="text-base text-[#A1A1AA]">
+          <p className="text-sm sm:text-base text-[#A3A3A3]">
             Studio-owned and vetted partner inventory staged in Asaba and Warri, with regional
             dispatch to Abraka and Ughelli by schedule. Every reservation is checked against
-            confirmed bookings and maintenance calendars before approval.
+            confirmed bookings and maintenance calendars.
           </p>
         </div>
         <Link
           to="/auth/register"
-          className="px-5 py-2.5 text-sm font-semibold border border-white/20 text-[#FFFFFF] rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 self-start"
+          className="px-5 py-2.5 text-sm font-semibold border border-[#262626] bg-[#121212] text-[#FFFFFF] rounded-xl hover:bg-[#1F1F1F] transition-colors whitespace-nowrap shrink-0 self-start"
         >
           List Partner Equipment
         </Link>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#262626]">
+        <div className="inline-flex flex-wrap gap-1.5 bg-[#121212] border border-[#262626] p-1.5 rounded-xl">
           {EQUIPMENT_CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -66,7 +67,7 @@ export function EquipmentCataloguePage() {
               className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 category === cat
                   ? 'bg-[#FF4D00] text-[#0A0A0A]'
-                  : 'bg-[#121212] text-[#A1A1AA] border border-white/10 hover:text-[#FFFFFF]'
+                  : 'text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#1F1F1F]'
               }`}
             >
               {cat}
@@ -74,16 +75,20 @@ export function EquipmentCataloguePage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter equipment by city">
+        <div
+          className="inline-flex flex-wrap items-center gap-1 bg-[#121212] border border-[#262626] p-1 rounded-xl"
+          role="group"
+          aria-label="Filter equipment by city"
+        >
           {CITY_FILTERS.map((city) => (
             <button
               key={city}
               type="button"
-              onClick={() => setCityFilter(city)}
+              onClick={() => setSelectedCity(city)}
               className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-colors whitespace-nowrap ${
-                cityFilter === city
-                  ? 'bg-white/15 text-[#FFFFFF] border border-[#FF4D00]/60'
-                  : 'bg-[#121212] text-[#A1A1AA] border border-white/10 hover:text-[#FFFFFF]'
+                selectedCity === city
+                  ? 'bg-[#1F1F1F] text-[#FFFFFF] border border-[#FF4D00]/60'
+                  : 'text-[#A3A3A3] hover:text-[#FFFFFF] border border-transparent'
               }`}
             >
               {city}
@@ -95,20 +100,20 @@ export function EquipmentCataloguePage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-80 rounded-xl bg-[#121212] border border-white/10 animate-pulse" />
+            <div key={i} className="h-80 rounded-2xl bg-[#121212] border border-[#262626] animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-[#121212] border border-white/10 rounded-xl p-12 text-center space-y-3">
-          <p className="text-sm text-[#A1A1AA]">
-            No approved equipment inventory is stationed directly in “{cityFilter}” for “{category}”.
+        <div className="bg-[#121212] border border-[#262626] rounded-2xl p-12 text-center space-y-3">
+          <p className="text-sm text-[#A3A3A3]">
+            No approved equipment inventory is stationed directly in “{selectedCity}” for “{category}”.
             Equipment for Abraka or Ughelli shoots can be requested from our Asaba and Warri hubs.
           </p>
-          {cityFilter !== 'All Cities' && (
+          {selectedCity !== 'All Delta' && (
             <button
               type="button"
-              onClick={() => setCityFilter('All Cities')}
-              className="px-4 py-2 text-xs font-semibold bg-white/10 text-[#FFFFFF] rounded-lg hover:bg-white/15"
+              onClick={() => setSelectedCity('All Delta')}
+              className="px-4 py-2 text-xs font-semibold bg-[#1F1F1F] border border-[#262626] text-[#FFFFFF] rounded-xl hover:bg-[#262626]"
             >
               Show All Inventory
             </button>
@@ -116,41 +121,73 @@ export function EquipmentCataloguePage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((eq) => (
-            <Link
-              key={eq.id}
-              to={`/equipment/${eq.slug}`}
-              className="group bg-[#121212] border border-white/10 hover:border-white/25 rounded-xl overflow-hidden flex flex-col transition-colors"
-            >
-              <div className="aspect-[4/3] bg-[#181818] overflow-hidden">
-                <SafeImage
-                  src={eq.imageUrl}
-                  alt={eq.name}
-                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                />
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="text-xs text-[#A1A1AA] mb-1.5">
-                    {eq.category} · {eq.locationCity} ·{' '}
-                    {eq.ownershipType === 'studio_owned' ? 'Studio Vault' : eq.ownerName}
+          {items.map((eq) => {
+            const saved = isSaved('equipment', eq.id);
+            return (
+              <div
+                key={eq.id}
+                className="group relative bg-[#121212] border border-[#262626] hover:border-[#FF4D00]/60 rounded-2xl overflow-hidden flex flex-col transition-colors"
+              >
+                <div className="relative aspect-[4/3] bg-[#181818] overflow-hidden">
+                  <Link to={`/equipment/${eq.slug}`} className="block w-full h-full">
+                    <SafeImage
+                      src={eq.imageUrl}
+                      alt={eq.name}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={
+                      saved ? `Remove ${eq.name} from shortlist` : `Save ${eq.name} to shortlist`
+                    }
+                    aria-pressed={saved}
+                    onClick={() =>
+                      toggleSaved({
+                        kind: 'equipment',
+                        id: eq.id,
+                        slug: eq.slug,
+                        title: eq.name,
+                        subtitle: `${eq.category} · ${eq.locationCity} · ${formatCurrency(eq.dailyRateMinor, eq.currency)}/day`,
+                        imageUrl: eq.imageUrl,
+                        route: `/equipment/${eq.slug}`,
+                      })
+                    }
+                    className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center border backdrop-blur-sm transition-colors ${
+                      saved
+                        ? 'bg-[#FF4D00] border-[#FF4D00] text-[#0A0A0A]'
+                        : 'bg-[#0A0A0A]/80 border-[#262626] text-[#FFFFFF] hover:border-[#FF4D00]'
+                    }`}
+                  >
+                    <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+                  </button>
+                </div>
+                <Link
+                  to={`/equipment/${eq.slug}`}
+                  className="p-5 flex-1 flex flex-col justify-between space-y-4"
+                >
+                  <div>
+                    <div className="text-xs text-[#A3A3A3] mb-1.5">
+                      {eq.category} · {eq.locationCity} ·{' '}
+                      {eq.ownershipType === 'studio_owned' ? 'Studio Vault' : eq.ownerName}
+                    </div>
+                    <h2 className="font-display text-lg font-semibold text-[#FFFFFF] group-hover:text-[#FF4D00] transition-colors">
+                      {eq.name}
+                    </h2>
+                    <p className="text-xs text-[#A3A3A3] mt-2 line-clamp-2">{eq.description}</p>
                   </div>
-                  <h2 className="font-display text-lg font-semibold text-[#FFFFFF] group-hover:text-[#FF4D00] transition-colors">
-                    {eq.name}
-                  </h2>
-                  <p className="text-xs text-[#A1A1AA] mt-2 line-clamp-2">{eq.description}</p>
-                </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#FF4D00] font-semibold tabular-nums">
-                    {formatCurrency(eq.dailyRateMinor, eq.currency)} / day
-                  </span>
-                  <span className="text-zinc-400 tabular-nums">
-                    Deposit {formatCurrency(eq.securityDepositMinor, eq.currency)}
-                  </span>
-                </div>
+                  <div className="pt-4 border-t border-[#1F1F1F] flex items-center justify-between text-xs font-mono">
+                    <span className="text-[#FF4D00] font-semibold tabular-nums">
+                      {formatCurrency(eq.dailyRateMinor, eq.currency)} / day
+                    </span>
+                    <span className="text-[#A3A3A3] tabular-nums">
+                      Deposit {formatCurrency(eq.securityDepositMinor, eq.currency)}
+                    </span>
+                  </div>
+                </Link>
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
@@ -229,7 +266,7 @@ export function EquipmentDetailPage() {
   }
 
   if (loading) {
-    return <div className="max-w-6xl mx-auto px-6 py-20 text-sm text-[#A1A1AA]">Loading equipment…</div>;
+    return <div className="max-w-6xl mx-auto px-6 py-20 text-sm text-[#A3A3A3]">Loading equipment…</div>;
   }
 
   if (!item) {
@@ -247,7 +284,7 @@ export function EquipmentDetailPage() {
     <div className="max-w-6xl mx-auto px-6 py-14 space-y-12">
       <Link
         to="/equipment"
-        className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#FFFFFF]"
+        className="inline-flex items-center gap-2 text-xs font-mono text-[#A3A3A3] hover:text-[#FFFFFF]"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         Back to Equipment Vault
@@ -255,30 +292,30 @@ export function EquipmentDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-6 space-y-6">
-          <div className="aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-[#121212]">
+          <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#262626] bg-[#121212]">
             <SafeImage src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
           </div>
 
-          <div className="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-4">
+          <div className="bg-[#121212] border border-[#262626] rounded-xl p-6 space-y-4">
             <h2 className="font-display text-lg font-semibold">Technical Specifications</h2>
-            <ul className="space-y-2 text-sm text-[#A1A1AA]">
+            <ul className="space-y-2 text-sm text-[#A3A3A3]">
               {item.specs.map((s) => (
-                <li key={s} className="pb-2 border-b border-white/10 last:border-b-0 last:pb-0">
+                <li key={s} className="pb-2 border-b border-[#1F1F1F] last:border-b-0 last:pb-0">
                   {s}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
+          <div className="bg-[#121212] border border-[#262626] rounded-xl p-6 space-y-3">
             <div className="flex items-center gap-2 text-xs font-mono text-[#FF4D00]">
               <Calendar className="w-4 h-4" aria-hidden="true" />
               Blocked Dates (Confirmed Bookings &amp; Maintenance)
             </div>
             {item.confirmedBookings.length === 0 && item.maintenanceWindows.length === 0 ? (
-              <p className="text-xs text-[#A1A1AA]">No upcoming blocked windows recorded.</p>
+              <p className="text-xs text-[#A3A3A3]">No upcoming blocked windows recorded.</p>
             ) : (
-              <ul className="space-y-1.5 text-xs font-mono text-zinc-300 tabular-nums">
+              <ul className="space-y-1.5 text-xs font-mono text-[#FFFFFF]/80 tabular-nums">
                 {item.confirmedBookings.map((b) => (
                   <li key={b.reference}>
                     Booked ({b.reference}): {b.startDate} to {b.endDate}
@@ -302,22 +339,22 @@ export function EquipmentDetailPage() {
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
               {item.name}
             </h1>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">{item.description}</p>
+            <p className="text-sm text-[#A3A3A3] leading-relaxed">{item.description}</p>
             <div className="flex flex-wrap gap-6 pt-2 text-sm font-mono tabular-nums">
               <div>
-                <div className="text-xs text-[#A1A1AA]">Daily Rate</div>
+                <div className="text-xs text-[#A3A3A3]">Daily Rate</div>
                 <div className="text-lg font-semibold text-[#FFFFFF]">
                   {formatCurrency(item.dailyRateMinor, item.currency)}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#A1A1AA]">Refundable Deposit</div>
+                <div className="text-xs text-[#A3A3A3]">Refundable Deposit</div>
                 <div className="text-lg font-semibold text-[#FFFFFF]">
                   {formatCurrency(item.securityDepositMinor, item.currency)}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#A1A1AA]">Owner</div>
+                <div className="text-xs text-[#A3A3A3]">Owner</div>
                 <div className="text-lg font-semibold text-[#FFFFFF]">{item.ownerName}</div>
               </div>
             </div>
@@ -332,14 +369,14 @@ export function EquipmentDetailPage() {
               <h2 className="font-display text-xl font-semibold">
                 Rental Enquiry {confirmedRef} Submitted
               </h2>
-              <p className="text-sm text-[#A1A1AA] leading-relaxed">
+              <p className="text-sm text-[#A3A3A3] leading-relaxed">
                 Dates have been checked and your request is queued for Studio Operations review,
                 formal quotation, and payment verification before confirmation.
               </p>
               <button
                 type="button"
                 onClick={() => setConfirmedRef('')}
-                className="px-4 py-2 text-xs font-semibold bg-white/10 rounded-lg hover:bg-white/15"
+                className="px-4 py-2 text-xs font-semibold bg-[#1F1F1F] border border-[#262626] rounded-xl hover:bg-[#262626]"
               >
                 Submit Another Request
               </button>
@@ -347,7 +384,7 @@ export function EquipmentDetailPage() {
           ) : (
             <form
               onSubmit={handleRentalSubmit}
-              className="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-4"
+              className="bg-[#121212] border border-[#262626] rounded-xl p-6 space-y-4"
             >
               <h2 className="font-display text-lg font-semibold">
                 Check Availability &amp; Request Rental
@@ -367,7 +404,7 @@ export function EquipmentDetailPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="rnt-start" className="block text-xs text-[#A1A1AA] mb-1">
+                  <label htmlFor="rnt-start" className="block text-xs text-[#A3A3A3] mb-1">
                     Pickup Date *
                   </label>
                   <input
@@ -376,11 +413,11 @@ export function EquipmentDetailPage() {
                     required
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="rnt-end" className="block text-xs text-[#A1A1AA] mb-1">
+                  <label htmlFor="rnt-end" className="block text-xs text-[#A3A3A3] mb-1">
                     Return Date *
                   </label>
                   <input
@@ -389,26 +426,26 @@ export function EquipmentDetailPage() {
                     required
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                   />
                 </div>
               </div>
 
               {quote && (
-                <div className="bg-[#0A0A0A] border border-white/10 rounded-lg p-4 space-y-2 text-xs font-mono tabular-nums">
-                  <div className="flex justify-between text-[#A1A1AA]">
+                <div className="bg-[#0A0A0A] border border-[#262626] rounded-lg p-4 space-y-2 text-xs font-mono tabular-nums">
+                  <div className="flex justify-between text-[#A3A3A3]">
                     <span>Rental ({quote.days} days)</span>
                     <span>{formatCurrency(quote.subtotalMinor, item.currency)}</span>
                   </div>
-                  <div className="flex justify-between text-[#A1A1AA]">
+                  <div className="flex justify-between text-[#A3A3A3]">
                     <span>VAT (7.5%)</span>
                     <span>{formatCurrency(quote.vatMinor, item.currency)}</span>
                   </div>
-                  <div className="flex justify-between text-[#A1A1AA]">
+                  <div className="flex justify-between text-[#A3A3A3]">
                     <span>Security Deposit</span>
                     <span>{formatCurrency(quote.securityDepositMinor, item.currency)}</span>
                   </div>
-                  <div className="flex justify-between text-sm font-semibold text-[#FFFFFF] pt-2 border-t border-white/10">
+                  <div className="flex justify-between text-sm font-semibold text-[#FFFFFF] pt-2 border-t border-[#1F1F1F]">
                     <span>Estimated Total</span>
                     <span className="text-[#FF4D00]">
                       {formatCurrency(quote.totalPayableMinor, item.currency)}
@@ -419,7 +456,7 @@ export function EquipmentDetailPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="rnt-name" className="block text-xs text-[#A1A1AA] mb-1">
+                  <label htmlFor="rnt-name" className="block text-xs text-[#A3A3A3] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -428,11 +465,11 @@ export function EquipmentDetailPage() {
                     required
                     value={requesterName}
                     onChange={(e) => setRequesterName(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="rnt-phone" className="block text-xs text-[#A1A1AA] mb-1">
+                  <label htmlFor="rnt-phone" className="block text-xs text-[#A3A3A3] mb-1">
                     Phone *
                   </label>
                   <input
@@ -442,13 +479,13 @@ export function EquipmentDetailPage() {
                     value={requesterPhone}
                     onChange={(e) => setRequesterPhone(e.target.value)}
                     placeholder="+234 803 123 4567"
-                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                    className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="rnt-email" className="block text-xs text-[#A1A1AA] mb-1">
+                <label htmlFor="rnt-email" className="block text-xs text-[#A3A3A3] mb-1">
                   Email *
                 </label>
                 <input
@@ -457,12 +494,12 @@ export function EquipmentDetailPage() {
                   required
                   value={requesterEmail}
                   onChange={(e) => setRequesterEmail(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                 />
               </div>
 
               <div>
-                <label htmlFor="rnt-notes" className="block text-xs text-[#A1A1AA] mb-1">
+                <label htmlFor="rnt-notes" className="block text-xs text-[#A3A3A3] mb-1">
                   Production / Shoot Notes
                 </label>
                 <textarea
@@ -471,14 +508,14 @@ export function EquipmentDetailPage() {
                   value={projectNotes}
                   onChange={(e) => setProjectNotes(e.target.value)}
                   placeholder="Delta State shoot location (Asaba/Warri/Abraka/Ughelli), lens mount needed..."
-                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+                  className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting || !quote}
-                className="w-full py-2.5 text-sm font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-lg hover:bg-[#FF6624] disabled:opacity-50 transition-colors"
+                className="w-full py-2.5 text-sm font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-xl hover:bg-[#FF6624] disabled:opacity-50 transition-colors"
               >
                 {submitting ? 'Submitting Rental Request…' : 'Submit Rental Enquiry'}
               </button>

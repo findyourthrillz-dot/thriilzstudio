@@ -1,28 +1,37 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
-export const isSupabaseClientConfigured = Boolean(
-  supabaseUrl && supabaseUrl.startsWith('http') && supabaseAnonKey && supabaseAnonKey.length > 20
+export const isSupabaseBrowserConfigured = Boolean(
+  supabaseUrl.startsWith('http') && supabaseAnonKey.length > 20
 );
 
-let cachedClient: SupabaseClient | null = null;
+let browserClient: SupabaseClient | null = null;
 
-/**
- * Returns a configured Supabase browser client when VITE_SUPABASE_URL and
- * VITE_SUPABASE_ANON_KEY are supplied. Returns null otherwise so the app
- * cleanly surfaces setup state without crashing or faking connectivity.
- */
-export function getSupabaseBrowserClient(): SupabaseClient | null {
-  if (!isSupabaseClientConfigured) return null;
-  if (!cachedClient) {
-    cachedClient = createClient(supabaseUrl!, supabaseAnonKey!, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-      },
-    });
-  }
-  return cachedClient;
+if (isSupabaseBrowserConfigured) {
+  browserClient = createClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storageKey: 'thrillz_studio_supabase_auth',
+    },
+  });
+}
+
+export const supabase = browserClient;
+
+export function getSupabaseConfigError(): string {
+  return 'Supabase Auth is not configured in this environment. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY for the THRiLLZ Supabase project.';
+}
+
+export function getAuthRedirectUrl(path: string): string {
+  const configuredBase = (import.meta.env.VITE_SUPABASE_AUTH_REDIRECT_URL || '').trim();
+  const origin =
+    configuredBase ||
+    (typeof window !== 'undefined' ? window.location.origin : 'https://studio.thrillz.org');
+  const normalizedBase = origin.replace(/\/+$/, '');
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${normalizedBase}${normalizedPath}`;
 }

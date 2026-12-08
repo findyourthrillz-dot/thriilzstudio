@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react';
+import { BRAND_CONFIG } from '../../config/brand';
 import { api, type CoverageMatrixItem } from '../../services/api';
 import type { DivisionCityCoverage, DivisionSlug, ServiceDivision } from '../../shared/types';
 import { SafeImage } from '../../components/common/SafeImage';
@@ -23,20 +24,22 @@ export function ServicesHubPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 space-y-12">
       <div className="max-w-3xl space-y-4">
-        <p className="text-xs font-mono text-[#FF4D00]">Integrated Studio Capabilities</p>
+        <p className="text-xs font-mono text-[#FFB703]">
+          Integrated Studio Capabilities · {BRAND_CONFIG.studioSlogan}
+        </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-balance">
           Five Divisions Engineered to Operate Together
         </h1>
-        <p className="text-base text-[#A1A1AA] leading-relaxed">
-          Commission a single discipline or deploy all five divisions across our Delta State launch
-          markets (Asaba, Warri, Abraka, and Ughelli).
+        <p className="text-base text-[#A3A3A3] leading-relaxed">
+          {BRAND_CONFIG.supportingStatement} Commission a single discipline or deploy all five
+          divisions across Asaba, Warri, Abraka, and Ughelli.
         </p>
       </div>
 
       {loading ? (
         <div className="space-y-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-56 rounded-xl bg-[#121212] border border-white/10 animate-pulse" />
+            <div key={i} className="h-56 rounded-xl bg-[#121212] border border-[#262626] animate-pulse" />
           ))}
         </div>
       ) : (
@@ -47,9 +50,9 @@ export function ServicesHubPage() {
               return (
                 <div
                   key={div.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#121212] border border-white/10 rounded-xl p-6 sm:p-8 items-center"
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#121212] border border-[#262626] rounded-xl p-6 sm:p-8 items-center"
                 >
-                  <div className="lg:col-span-4 aspect-[4/3] rounded-lg overflow-hidden bg-[#181818]">
+                  <div className="lg:col-span-4 aspect-[4/3] rounded-lg overflow-hidden bg-[#181818] border border-[#262626]">
                     <SafeImage
                       src={div.heroImage}
                       alt={div.title}
@@ -59,8 +62,8 @@ export function ServicesHubPage() {
                   <div className="lg:col-span-8 space-y-4">
                     <div className="text-xs font-mono text-[#FF4D00]">Division {div.number}</div>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold">{div.title}</h2>
-                    <p className="text-sm text-[#A1A1AA] leading-relaxed">{div.summary}</p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-300 pt-1">
+                    <p className="text-sm text-[#A3A3A3] leading-relaxed">{div.summary}</p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#FFFFFF]/80 pt-1">
                       {div.services.slice(0, 6).map((svc, idx) => (
                         <span key={svc}>
                           {svc}
@@ -69,22 +72,20 @@ export function ServicesHubPage() {
                       ))}
                     </div>
                     {divCoverage && (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0 pt-4 border-t border-[#262626] sm:divide-x sm:divide-[#262626]">
                         {divCoverage.cities.map((c) => (
                           <div
                             key={c.city}
-                            className="px-3 py-2 rounded-lg bg-[#0A0A0A] border border-white/10 text-xs"
+                            className="sm:px-3.5 first:sm:pl-0 last:sm:pr-0 text-xs flex items-center justify-between gap-2"
                           >
-                            <div className="font-medium text-[#FFFFFF] flex items-center justify-between">
-                              <span>{c.city}</span>
-                              <span
-                                className={`font-mono text-[11px] ${
-                                  c.available ? 'text-emerald-400' : 'text-[#A1A1AA]'
-                                }`}
-                              >
-                                {c.available ? 'Active' : 'On Request'}
-                              </span>
-                            </div>
+                            <span className="font-medium text-[#FFFFFF]">{c.city}</span>
+                            <span
+                              className={`font-mono text-[11px] ${
+                                c.available ? 'text-emerald-400' : 'text-[#A3A3A3]'
+                              }`}
+                            >
+                              {c.available ? 'Active' : 'On Request'}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -92,7 +93,7 @@ export function ServicesHubPage() {
                     <div className="pt-2">
                       <Link
                         to={`/services/${div.slug}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-lg hover:bg-[#FF6624] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-xl hover:bg-[#FF6624] transition-colors whitespace-nowrap"
                       >
                         Explore Division {div.number}
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -128,7 +129,7 @@ export function DivisionDetailPage() {
   }, [slug]);
 
   if (loading) {
-    return <div className="max-w-7xl mx-auto px-6 py-20 text-sm text-[#A1A1AA]">Loading division…</div>;
+    return <div className="max-w-7xl mx-auto px-6 py-20 text-sm text-[#A3A3A3]">Loading division…</div>;
   }
 
   if (!division) {
@@ -146,7 +147,7 @@ export function DivisionDetailPage() {
     <div className="max-w-7xl mx-auto px-6 py-14 space-y-16">
       <Link
         to="/services"
-        className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#FFFFFF]"
+        className="inline-flex items-center gap-2 text-xs font-mono text-[#A3A3A3] hover:text-[#FFFFFF]"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         All Divisions
@@ -158,10 +159,10 @@ export function DivisionDetailPage() {
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-balance">
             {division.title}
           </h1>
-          <p className="text-base text-[#A1A1AA] leading-relaxed">{division.summary}</p>
+          <p className="text-base text-[#A3A3A3] leading-relaxed">{division.summary}</p>
           <p className="text-sm font-medium text-[#FFFFFF] pt-1">{division.philosophy}</p>
         </div>
-        <div className="lg:col-span-6 aspect-[16/10] rounded-xl overflow-hidden border border-white/10">
+        <div className="lg:col-span-6 aspect-[16/10] rounded-xl overflow-hidden border border-[#262626] bg-[#121212]">
           <SafeImage
             src={division.heroImage}
             alt={division.title}
@@ -170,15 +171,15 @@ export function DivisionDetailPage() {
         </div>
       </div>
 
-      {/* Live Delta State Coverage Status for this Division */}
+      {/* Live Delta State Coverage Status for this Division (Hairline-divided strip) */}
       {coverage.length > 0 && (
-        <div className="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-4">
+        <div className="bg-[#121212] border border-[#262626] rounded-xl p-6 space-y-4">
           <div className="text-xs font-mono text-[#FF4D00]">
             Delta State Service Coverage · {division.shortTitle}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 pt-4 border-t border-[#262626] lg:divide-x lg:divide-[#262626]">
             {coverage.map((c) => (
-              <div key={c.city} className="p-4 rounded-lg bg-[#0A0A0A] border border-white/10 space-y-1.5">
+              <div key={c.city} className="lg:px-5 first:lg:pl-0 last:lg:pr-0 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-sm text-[#FFFFFF] inline-flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#FF4D00]" aria-hidden="true" />
@@ -192,7 +193,7 @@ export function DivisionDetailPage() {
                     {c.available ? 'Active' : 'On Request'}
                   </span>
                 </div>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">{c.reason}</p>
+                <p className="text-xs text-[#A3A3A3] leading-relaxed">{c.reason}</p>
               </div>
             ))}
           </div>
@@ -200,7 +201,7 @@ export function DivisionDetailPage() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-[#121212] border border-white/10 rounded-xl p-7 space-y-4">
+        <div className="bg-[#121212] border border-[#262626] rounded-xl p-7 space-y-4">
           <h2 className="font-display text-lg font-semibold text-[#FF4D00]">Service Catalogue</h2>
           <ul className="space-y-2.5 text-sm text-[#FFFFFF]">
             {division.services.map((s) => (
@@ -212,22 +213,22 @@ export function DivisionDetailPage() {
           </ul>
         </div>
 
-        <div className="bg-[#121212] border border-white/10 rounded-xl p-7 space-y-4">
+        <div className="bg-[#121212] border border-[#262626] rounded-xl p-7 space-y-4">
           <h2 className="font-display text-lg font-semibold text-[#FF4D00]">Operational Capabilities</h2>
-          <ul className="space-y-3 text-sm text-[#A1A1AA] leading-relaxed">
+          <ul className="space-y-3 text-sm text-[#A3A3A3] leading-relaxed">
             {division.capabilities.map((c) => (
-              <li key={c} className="pb-3 border-b border-white/10 last:border-b-0 last:pb-0">
+              <li key={c} className="pb-3 border-b border-[#1F1F1F] last:border-b-0 last:pb-0">
                 {c}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="bg-[#121212] border border-white/10 rounded-xl p-7 space-y-4">
+        <div className="bg-[#121212] border border-[#262626] rounded-xl p-7 space-y-4">
           <h2 className="font-display text-lg font-semibold text-[#FF4D00]">Standard Deliverables</h2>
-          <ul className="space-y-3 text-sm text-[#A1A1AA] leading-relaxed">
+          <ul className="space-y-3 text-sm text-[#A3A3A3] leading-relaxed">
             {division.deliverables.map((d) => (
-              <li key={d} className="pb-3 border-b border-white/10 last:border-b-0 last:pb-0">
+              <li key={d} className="pb-3 border-b border-[#1F1F1F] last:border-b-0 last:pb-0">
                 {d}
               </li>
             ))}
@@ -235,7 +236,7 @@ export function DivisionDetailPage() {
         </div>
       </div>
 
-      <div className="bg-[#121212] border border-white/10 rounded-xl p-8">
+      <div className="bg-[#121212] border border-[#262626] rounded-xl p-8">
         <div className="mb-6">
           <p className="text-xs font-mono text-[#FF4D00] mb-1">Division Brief</p>
           <h2 className="font-display text-2xl font-bold">

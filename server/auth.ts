@@ -1,110 +1,154 @@
-import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 import { hasPermission, type Permission } from '../src/shared/domain';
 import type { PublicUser, UserRole } from '../src/shared/types';
-
-export const SESSION_COOKIE_NAME = 'thrillz_studio_session';
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-
-function getSessionSecret(): string {
-  const configured = process.env.SESSION_SECRET;
-  if (configured && configured.length >= 16) return configured;
-  // Deterministic local fallback for development sandbox only
-  return 'thrillz-studio-dev-fallback-secret-change-in-prod';
-}
-
-export function hashPassword(password: string, existingSalt?: string): string {
-  const salt = existingSalt || crypto.randomBytes(16).toString('hex');
-  const derived = crypto.pbkdf2Sync(password, salt, 100_000, 64, 'sha512').toString('hex');
-  return `${salt}:${derived}`;
-}
-
-export function verifyPassword(password: string, storedHash: string): boolean {
-  const [salt, hash] = storedHash.split(':');
-  if (!salt || !hash) return false;
-  const candidate = crypto.pbkdf2Sync(password, salt, 100_000, 64, 'sha512').toString('hex');
-  const a = Buffer.from(candidate, 'hex');
-  const b = Buffer.from(hash, 'hex');
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
-}
-
-interface SessionPayload {
-  userId: string;
-  exp: number;
-}
-
-export function signSessionToken(userId: string): string {
-  const payload: SessionPayload = {
-    userId,
-    exp: Date.now() + SESSION_TTL_MS,
-  };
-  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-  const sig = crypto
-    .createHmac('sha256', getSessionSecret())
-    .update(encoded)
-    .digest('base64url');
-  return `${encoded}.${sig}`;
-}
-
-export function verifySessionToken(token: string | undefined): SessionPayload | null {
-  if (!token) return null;
-  const parts = token.split('.');
-  if (parts.length !== 2) return null;
-  const [encoded, sig] = parts;
-  const expectedSig = crypto
-    .createHmac('sha256', getSessionSecret())
-    .update(encoded)
-    .digest('base64url');
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expectedSig);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-  try {
-    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as SessionPayload;
-    if (!parsed.userId || typeof parsed.exp !== 'number' || parsed.exp < Date.now()) {
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function parseCookies(cookieHeader: string | undefined): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (!cookieHeader) return out;
-  for (const part of cookieHeader.split(';')) {
-    const idx = part.indexOf('=');
-    if (idx === -1) continue;
-    const key = part.slice(0, idx).trim();
-    const val = decodeURIComponent(part.slice(idx + 1).trim());
-    if (key) out[key] = val;
-  }
-  return out;
-}
-
-export function setSessionCookie(res: Response, userId: string): void {
-  const token = signSessionToken(userId);
-  res.cookie(SESSION_COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: SESSION_TTL_MS,
-    path: '/',
-  });
-}
-
-export function clearSessionCookie(res: Response): void {
-  res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
-}
+import {
+  extractBearerToken,
+  resolveOrLinkStudioUser,
+  type SupabaseVerifiedIdentity,
+} from './authResolution';
+import { loadDb, sanitizeUser, saveDb } from './store';
+import { getSupabaseAuthVerifierClient } from './supabaseStatus';
 
 export interface AuthenticatedRequest extends Request {
   currentUser?: PublicUser;
+  supabaseIdentity?: SupabaseVerifiedIdentity;
+  authFailure?: {
+    status: 401 | 403 | 409 | 503;
+    error: string;
+    code: string;
+  };
+}
+
+export interface VerifyTokenOutcome {
+  identity: SupabaseVerifiedIdentity | null;
+  failure?: {
+    status: 401 | 503;
+    error: string;
+    code: string;
+  };
+}
+
+/**
+ * Validates an incoming Supabase Auth Bearer token using the official
+ * `@supabase/supabase-js` verifier client (`auth.getUser(token)`).
+ * Never falls back to unverified JWT decoding or custom password tokens.
+ */
+export async function verifySupabaseBearerToken(token: string): Promise<VerifyTokenOutcome> {
+  const supabase = getSupabaseAuthVerifierClient();
+  if (!supabase) {
+    return {
+      identity: null,
+      failure: {
+        status: 503,
+        error: 'Shared Supabase Auth is not configured on the server.',
+        code: 'supabase_auth_unconfigured',
+      },
+    };
+  }
+
+  try {
+    const { data, error } = await supabase.auth.getUser(token);
+    const user = data?.user;
+    const userEmail = user?.email;
+    if (error || !user || !userEmail) {
+      return {
+        identity: null,
+        failure: {
+          status: 401,
+          error: 'Your Supabase session has expired or is invalid. Please sign in again.',
+          code: 'session_invalid_or_expired',
+        },
+      };
+    }
+
+    return {
+      identity: {
+        id: user.id,
+        email: userEmail.toLowerCase(),
+        emailConfirmed: Boolean(user.email_confirmed_at || user.confirmed_at),
+        emailConfirmedAt: user.email_confirmed_at || user.confirmed_at || undefined,
+        userMetadata: (user.user_metadata as Record<string, unknown> | undefined) || {},
+      },
+    };
+  } catch {
+    return {
+      identity: null,
+      failure: {
+        status: 401,
+        error: 'Unable to validate Supabase session token.',
+        code: 'session_verification_failed',
+      },
+    };
+  }
+}
+
+/**
+ * Express middleware that inspects `Authorization: Bearer <token>`,
+ * validates it with Supabase Auth (`auth.getUser(token)`), and maps it to a
+ * Studio profile without trusting client-supplied user IDs or role headers.
+ */
+export async function attachSupabaseAuth(
+  req: AuthenticatedRequest,
+  _res: Response,
+  next: NextFunction
+): Promise<void> {
+  const token = extractBearerToken(req.headers.authorization);
+  if (!token) {
+    next();
+    return;
+  }
+
+  const outcome = await verifySupabaseBearerToken(token);
+  if (!outcome.identity) {
+    req.authFailure = outcome.failure;
+    next();
+    return;
+  }
+
+  req.supabaseIdentity = outcome.identity;
+
+  const db = loadDb();
+  const resolved = resolveOrLinkStudioUser(outcome.identity, db.users);
+  if (resolved.status === 'matched' || resolved.status === 'linked') {
+    if (resolved.updated) {
+      saveDb(db);
+    }
+    req.currentUser = sanitizeUser(resolved.user);
+  } else if (
+    resolved.status === 'suspended' ||
+    resolved.status === 'unverified_link_blocked' ||
+    resolved.status === 'conflict'
+  ) {
+    req.authFailure = {
+      status: resolved.httpStatus,
+      error: resolved.error,
+      code: resolved.status,
+    };
+  }
+
+  next();
 }
 
 export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
   if (!req.currentUser) {
-    res.status(401).json({ error: 'Authentication required. Please sign in.' });
+    if (req.authFailure) {
+      res.status(req.authFailure.status).json({
+        error: req.authFailure.error,
+        code: req.authFailure.code,
+      });
+      return;
+    }
+    if (req.supabaseIdentity) {
+      res.status(403).json({
+        error: 'Complete your Studio profile onboarding to access this workspace.',
+        code: 'studio_onboarding_required',
+      });
+      return;
+    }
+    res.status(401).json({
+      error: 'Authentication required. Please sign in with your THRiLLZ / Studio account.',
+      code: 'authentication_required',
+    });
     return;
   }
   next();
@@ -113,7 +157,9 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
 export function requirePermission(permission: Permission) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     if (!req.currentUser) {
-      res.status(401).json({ error: 'Authentication required.' });
+      requireAuth(req, res, () => {
+        // unreachable unless currentUser set
+      });
       return;
     }
     if (!hasPermission(req.currentUser.roles, permission)) {
@@ -130,7 +176,9 @@ export function requirePermission(permission: Permission) {
 export function requireAnyRole(allowedRoles: UserRole[]) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     if (!req.currentUser) {
-      res.status(401).json({ error: 'Authentication required.' });
+      requireAuth(req, res, () => {
+        // unreachable unless currentUser set
+      });
       return;
     }
     const ok = req.currentUser.roles.some((r) => allowedRoles.includes(r));

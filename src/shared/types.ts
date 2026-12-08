@@ -96,6 +96,7 @@ export interface ServiceDivision {
 
 export interface PublicUser {
   id: string;
+  authUserId?: string;
   email: string;
   fullName: string;
   phone: string;
@@ -104,6 +105,7 @@ export interface PublicUser {
   country: string;
   organisationName?: string;
   thrillzUserId?: string;
+  emailVerifiedAt?: string;
   roles: UserRole[];
   avatarUrl?: string;
   status: 'active' | 'suspended';
@@ -337,6 +339,7 @@ export interface SystemIntegrationStatus {
   databaseMode: 'local_persistent_store' | 'supabase_postgres';
   supabaseConfigured: boolean;
   supabaseClientReady: boolean;
+  supabaseAuthReady: boolean;
   supabaseAdminReady: boolean;
   googleMapsConfigured: boolean;
   emailProviderConfigured: boolean;

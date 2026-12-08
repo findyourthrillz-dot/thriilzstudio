@@ -9,13 +9,20 @@ import type { CurrencyCode, DivisionSlug } from '../../shared/types';
 interface EnquiryFormProps {
   defaultDivision?: DivisionSlug;
   compact?: boolean;
+  initialCity?: string;
+  initialBrief?: string;
 }
 
 const LAUNCH_CITY_NAMES = DELTA_LAUNCH_CITIES.map((c) => c.city);
 
-export function EnquiryForm({ defaultDivision = 'production', compact = false }: EnquiryFormProps) {
+export function EnquiryForm({
+  defaultDivision = 'production',
+  compact = false,
+  initialCity: initialCityProp,
+  initialBrief = '',
+}: EnquiryFormProps) {
   const { user } = useAuth();
-  const initialCity = user?.city || DEFAULT_LAUNCH_CITY;
+  const initialCity = initialCityProp || user?.city || DEFAULT_LAUNCH_CITY;
   const isPresetLaunchCity = LAUNCH_CITY_NAMES.includes(initialCity);
 
   const [fullName, setFullName] = useState(user?.fullName || '');
@@ -34,7 +41,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
   const [currency, setCurrency] = useState<CurrencyCode>('NGN');
   const [budgetRange, setBudgetRange] = useState('NGN 5M – 15M');
   const [targetDate, setTargetDate] = useState('');
-  const [briefSummary, setBriefSummary] = useState('');
+  const [briefSummary, setBriefSummary] = useState(initialBrief);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [submittedRef, setSubmittedRef] = useState('');
@@ -93,7 +100,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             <h3 className="text-xl font-semibold text-[#FFFFFF] mb-2">
               Project Brief Received by THRiLLZ Creative Studio
             </h3>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed mb-6">
+            <p className="text-sm text-[#A3A3A3] leading-relaxed mb-6">
               Our Delta State production desk has logged your brief under reference{' '}
               <span className="font-mono text-[#FFFFFF]">{submittedRef}</span> for{' '}
               <span className="text-[#FFFFFF]">{effectiveCity}</span>. A division producer will
@@ -102,7 +109,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             <button
               type="button"
               onClick={() => setSubmittedRef('')}
-              className="px-4 py-2 text-sm font-medium bg-white/10 text-[#FFFFFF] rounded-lg hover:bg-white/15 transition-colors"
+              className="px-4 py-2 text-sm font-medium bg-[#1F1F1F] border border-[#262626] text-[#FFFFFF] rounded-xl hover:border-[#FF4D00]/50 transition-colors"
             >
               Submit Another Enquiry
             </button>
@@ -125,7 +132,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="enq-name" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-name" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Full Name *
           </label>
           <input
@@ -135,11 +142,11 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Ufuoma Onome"
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] placeholder:text-zinc-600 focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3]/50 focus:outline-none focus:border-[#FF4D00]"
           />
         </div>
         <div>
-          <label htmlFor="enq-email" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-email" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Email Address *
           </label>
           <input
@@ -149,14 +156,14 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] placeholder:text-zinc-600 focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3]/50 focus:outline-none focus:border-[#FF4D00]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="enq-phone" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-phone" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Phone (Nigeria or International) *
           </label>
           <input
@@ -166,11 +173,11 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+234 803 123 4567 or 08031234567"
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] placeholder:text-zinc-600 focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3]/50 focus:outline-none focus:border-[#FF4D00]"
           />
         </div>
         <div>
-          <label htmlFor="enq-org" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-org" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Organisation / Brand
           </label>
           <input
@@ -179,7 +186,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={organisationName}
             onChange={(e) => setOrganisationName(e.target.value)}
             placeholder="Brand, Venue or Agency Name"
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] placeholder:text-zinc-600 focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3]/50 focus:outline-none focus:border-[#FF4D00]"
           />
         </div>
       </div>
@@ -187,14 +194,14 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
       {/* Operating City & Division */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="enq-division" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-division" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Studio Division *
           </label>
           <select
             id="enq-division"
             value={divisionSlug}
             onChange={(e) => setDivisionSlug(e.target.value as DivisionSlug)}
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
           >
             <option value="production">01. Production & Entertainment</option>
             <option value="creative-strategy">02. Creative Media & Strategy</option>
@@ -205,14 +212,14 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
         </div>
 
         <div>
-          <label htmlFor="enq-city-select" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
-            Operating City (Delta State Launch) *
+          <label htmlFor="enq-city-select" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
+            Operating City *
           </label>
           <select
             id="enq-city-select"
             value={selectedCityOption}
             onChange={(e) => setSelectedCityOption(e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
           >
             {DELTA_LAUNCH_CITIES.map((loc) => (
               <option key={loc.city} value={loc.city}>
@@ -224,7 +231,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
         </div>
 
         <div>
-          <label htmlFor="enq-currency" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-currency" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Currency & Budget
           </label>
           <div className="grid grid-cols-3 gap-2">
@@ -232,7 +239,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
               id="enq-currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="px-2.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+              className="px-2.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
             >
               <option value="NGN">NGN</option>
               <option value="USD">USD</option>
@@ -246,7 +253,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
               value={budgetRange}
               onChange={(e) => setBudgetRange(e.target.value)}
               placeholder="5M – 15M"
-              className="col-span-2 px-3 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+              className="col-span-2 px-3 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
             />
           </div>
         </div>
@@ -254,7 +261,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
 
       {selectedCityOption === 'Other' && (
         <div>
-          <label htmlFor="enq-custom-city" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+          <label htmlFor="enq-custom-city" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
             Specify City / State *
           </label>
           <input
@@ -264,13 +271,13 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={customCity}
             onChange={(e) => setCustomCity(e.target.value)}
             placeholder="e.g. Sapele, Benin City, Abuja, Lagos..."
-            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
           />
         </div>
       )}
 
       {/* Configurable Service Coverage Notice */}
-      <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-[#181818] border border-white/10 text-xs text-[#A1A1AA]">
+      <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-[#0A0A0A] border border-[#262626] text-xs text-[#A3A3A3]">
         <Info className="w-4 h-4 text-[#FF4D00] shrink-0 mt-0.5" aria-hidden="true" />
         <div>
           <span className="font-mono text-[#FFFFFF]">{effectiveCity} Coverage:</span>{' '}
@@ -279,17 +286,17 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
       </div>
 
       {/* Existing THRiLLZ Business Integration Option */}
-      <div className="p-3.5 rounded-lg bg-[#181818]/70 border border-white/10 space-y-2.5">
+      <div className="p-3.5 rounded-lg bg-[#0A0A0A] border border-[#262626] space-y-2.5">
         <label className="flex items-center gap-2.5 text-xs text-[#FFFFFF] cursor-pointer">
           <input
             type="checkbox"
             checked={isThrillzBusiness}
             onChange={(e) => setIsThrillzBusiness(e.target.checked)}
-            className="rounded border-white/30 bg-[#0A0A0A] accent-[#FF4D00]"
+            className="rounded border-[#262626] bg-[#0A0A0A] accent-[#FF4D00]"
           />
           <span>
             Listed on <span className="font-mono text-[#F59E0B]">thrillz.org</span>? Request commercial
-            production or campaign support for a THRiLLZ ecosystem business.
+            production or campaign support for a THRiLLZ UNIVERSE business.
           </span>
         </label>
         {isThrillzBusiness && (
@@ -298,7 +305,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
             value={thrillzBusinessName}
             onChange={(e) => setThrillzBusinessName(e.target.value)}
             placeholder="Registered THRiLLZ Business / Venue Name"
-            className="w-full px-3 py-2 bg-[#0A0A0A] border border-white/15 rounded-lg text-xs text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+            className="w-full px-3 py-2 bg-[#0A0A0A] border border-[#262626] rounded-lg text-xs text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
           />
         )}
       </div>
@@ -306,7 +313,7 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
       {!compact && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="enq-service" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+            <label htmlFor="enq-service" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
               Specific Service
             </label>
             <input
@@ -315,11 +322,11 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
               value={serviceInterest}
               onChange={(e) => setServiceInterest(e.target.value)}
               placeholder="Commercial production, photography, event coverage..."
-              className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+              className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
             />
           </div>
           <div>
-            <label htmlFor="enq-date" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+            <label htmlFor="enq-date" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
               Target Shoot / Launch Date
             </label>
             <input
@@ -327,14 +334,14 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
               type="date"
               value={targetDate}
               onChange={(e) => setTargetDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
+              className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FF4D00]"
             />
           </div>
         </div>
       )}
 
       <div>
-        <label htmlFor="enq-brief" className="block text-xs font-medium text-[#A1A1AA] mb-1.5">
+        <label htmlFor="enq-brief" className="block text-xs font-medium text-[#A3A3A3] mb-1.5">
           Project Brief & Deliverables *
         </label>
         <textarea
@@ -345,18 +352,18 @@ export function EnquiryForm({ defaultDivision = 'production', compact = false }:
           value={briefSummary}
           onChange={(e) => setBriefSummary(e.target.value)}
           placeholder="Outline your concept, deliverables, Delta State shoot locations, or talent/equipment requirements..."
-          className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-white/15 rounded-lg text-sm text-[#FFFFFF] placeholder:text-zinc-600 focus:outline-none focus:border-[#FF4D00]"
+          className="w-full px-3.5 py-2.5 bg-[#0A0A0A] border border-[#262626] rounded-lg text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3]/50 focus:outline-none focus:border-[#FF4D00]"
         />
       </div>
 
       <div className="flex items-center justify-between gap-4 pt-1">
-        <p className="text-xs text-[#A1A1AA]">
+        <p className="text-xs text-[#A3A3A3]">
           Default Operating Region: Delta State, {country} · Routed to Studio Operations.
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="px-6 py-2.5 text-sm font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-lg hover:bg-[#FF6624] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+          className="px-6 py-2.5 text-sm font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-xl hover:bg-[#FF6624] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
         >
           {submitting ? 'Submitting Brief…' : 'Submit Project Enquiry'}
         </button>

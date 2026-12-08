@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { hashPassword } from './auth';
 import { THRILLZ_ECOSYSTEM_CONFIG } from '../src/config/ecosystem';
 import type {
   AuditLogRecord,
@@ -22,7 +21,11 @@ import type {
 } from '../src/shared/types';
 
 export interface StoredUser extends PublicUser {
-  passwordHash: string;
+  /**
+   * Marks baseline sandbox/demo records so they cannot be hijacked via
+   * public self-registration email matching on a shared Supabase Auth project.
+   */
+  isSeedDemo?: boolean;
 }
 
 export interface StudioDatabase {
@@ -51,6 +54,11 @@ const IMG_COMMERCIAL = '/src/assets/images/portfolio_commercial_film_17949409289
 const IMG_MUSIC = '/src/assets/images/portfolio_music_video_1794940928823.jpg';
 const IMG_ACTIVATION = '/src/assets/images/portfolio_brand_activation_1794940929402.jpg';
 const IMG_EQUIPMENT = '/src/assets/images/equipment_cinema_rig_1794940930525.jpg';
+const IMG_TALENT_EJIRO = '/src/assets/images/talent_director_ejiro_1795021356073.jpg';
+const IMG_TALENT_TEGA = '/src/assets/images/talent_dp_tega_1795021359478.jpg';
+const IMG_TALENT_AMARA = '/src/assets/images/talent_actor_amara_1795021357384.jpg';
+const IMG_EQUIP_ANAMORPHIC = '/src/assets/images/equip_anamorphic_lenses_1795021357824.jpg';
+const IMG_EQUIP_AUDIO = '/src/assets/images/equip_location_audio_1795021360565.jpg';
 
 function buildInitialCoverage(): DivisionCityCoverage[] {
   return THRILLZ_ECOSYSTEM_CONFIG.defaultDivisionCityCoverage.map((item) => ({
@@ -77,7 +85,6 @@ function buildInitialServiceLocations(): ServiceLocationSetting[] {
 }
 
 function createInitialSeedData(): StudioDatabase {
-  const demoPassHash = hashPassword('ThrillzStudio2026!');
   const now = new Date().toISOString();
 
   const users: StoredUser[] = [
@@ -93,7 +100,7 @@ function createInitialSeedData(): StudioDatabase {
       thrillzUserId: 'thz-core-admin-01',
       roles: ['super_admin', 'studio_admin'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -107,7 +114,7 @@ function createInitialSeedData(): StudioDatabase {
       organisationName: 'THRiLLZ Creative Studio',
       roles: ['project_manager', 'production_manager'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -121,7 +128,7 @@ function createInitialSeedData(): StudioDatabase {
       organisationName: 'Delta Crest Hospitality Group',
       roles: ['client'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -134,7 +141,7 @@ function createInitialSeedData(): StudioDatabase {
       country: 'Nigeria',
       roles: ['represented_talent'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -147,7 +154,7 @@ function createInitialSeedData(): StudioDatabase {
       country: 'Nigeria',
       roles: ['registered_talent'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -160,7 +167,7 @@ function createInitialSeedData(): StudioDatabase {
       country: 'Nigeria',
       roles: ['crew_member'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
     {
@@ -174,7 +181,7 @@ function createInitialSeedData(): StudioDatabase {
       organisationName: 'Anioma Cine Optics Ltd',
       roles: ['equipment_vendor'],
       status: 'active',
-      passwordHash: demoPassHash,
+      isSeedDemo: true,
       createdAt: now,
     },
   ];
@@ -320,9 +327,9 @@ function createInitialSeedData(): StudioDatabase {
       title: 'Experiences & Creative Activations',
       shortTitle: 'Experiences',
       summary:
-        'Physical brand activations, lifestyle events, campus pop-ups, cultural festivals, and immersive installations built in partnership with the THRiLLZ ecosystem.',
+        'Physical brand activations, lifestyle events, campus pop-ups, cultural festivals, and immersive installations built in partnership with THRiLLZ UNIVERSE.',
       philosophy:
-        'Every Thrill Leaves a Trail — we turn brand narratives into live cultural experiences across Asaba, Warri, Abraka, and Ughelli.',
+        'Every Thrill Needs a Deal — we turn brand narratives into live cultural experiences, installations, and movements across Asaba, Warri, Abraka, and Ughelli.',
       services: [
         'Brand activations',
         'Experiential marketing',
@@ -337,7 +344,7 @@ function createInitialSeedData(): StudioDatabase {
       capabilities: [
         'Spatial fabrication, stage rigging, lighting design & audiovisual engineering',
         'Venue sourcing, local permit coordination, crowd flow & technical crew management',
-        'Integrated live capture & THRiLLZ TRAIL storytelling on site',
+        'Integrated live capture paired with TRAIL experience footprints & verified memory archives',
       ],
       deliverables: [
         '3D spatial concepts & fabrication schematics',
@@ -411,7 +418,7 @@ function createInitialSeedData(): StudioDatabase {
       id: 'pf-03',
       slug: 'thrillz-trail-abraka-river-pavilion',
       title: 'THRiLLZ TRAIL: Abraka Riverfront Experience',
-      clientName: 'THRiLLZ Ecosystem Partners',
+      clientName: 'THRiLLZ UNIVERSE Partners',
       category: 'Brand Activations',
       divisionSlug: 'experiences',
       year: 2026,
@@ -421,7 +428,7 @@ function createInitialSeedData(): StudioDatabase {
       challenge:
         'Deploy weather-resilient stage lighting, spatial sound, and a live portrait capture studio in a riverfront corridor.',
       execution:
-        'Engineered modular weather-sealed truss lighting paired with THRiLLZ TRAIL guest check-ins and real-time creator reels.',
+        'Engineered modular weather-sealed truss lighting paired with TRAIL verified experience footprints, guest check-ins, and personal memory archives.',
       outcomeMetrics: [
         '2,800+ verified attendees across two nights',
         '86 creator & hospitality partner features',
@@ -542,7 +549,7 @@ function createInitialSeedData(): StudioDatabase {
         { platform: 'Instagram', handle: '@ejirookoh.film' },
         { platform: 'Vimeo', handle: 'vimeo.com/ejirookoh' },
       ],
-      portraitUrl: IMG_MUSIC,
+      portraitUrl: IMG_TALENT_EJIRO,
       thrillzPartnerId: 'thz-creator-101',
       featured: true,
       email: 'zainab.talent@example.com',
@@ -571,7 +578,7 @@ function createInitialSeedData(): StudioDatabase {
         { title: 'Horizon Over the Niger', format: 'Commercial TVC', year: 2026 },
       ],
       socialLinks: [{ platform: 'Instagram', handle: '@tega.optics' }],
-      portraitUrl: IMG_HERO,
+      portraitUrl: IMG_TALENT_TEGA,
       featured: true,
       email: 'crew@studio.thrillz.org',
       phone: '+234 805 333 4422',
@@ -598,7 +605,7 @@ function createInitialSeedData(): StudioDatabase {
         { title: 'THRiLLZ TRAIL Abraka Opening', format: 'Live Host', year: 2026 },
       ],
       socialLinks: [{ platform: 'Instagram', handle: '@amarachukwu' }],
-      portraitUrl: IMG_ACTIVATION,
+      portraitUrl: IMG_TALENT_AMARA,
       featured: true,
       email: 'amara.c@example.com',
       phone: '+234 809 301 7742',
@@ -716,7 +723,7 @@ function createInitialSeedData(): StudioDatabase {
       ],
       description:
         'Matched 3-lens 2x anamorphic cinema prime set supplied by approved Asaba partner Anioma Cine Optics.',
-      imageUrl: IMG_EQUIPMENT,
+      imageUrl: IMG_EQUIP_ANAMORPHIC,
       maintenanceWindows: [],
       confirmedBookings: [
         { startDate: '2026-12-15', endDate: '2026-12-17', reference: 'RNT-2026-019' },
@@ -768,7 +775,7 @@ function createInitialSeedData(): StudioDatabase {
       ],
       description:
         'Complete dialogue and documentary location sound package stationed in our Warri hub.',
-      imageUrl: IMG_EQUIPMENT,
+      imageUrl: IMG_EQUIP_AUDIO,
       maintenanceWindows: [],
       confirmedBookings: [],
     },
@@ -793,7 +800,7 @@ function createInitialSeedData(): StudioDatabase {
       ],
       description:
         'Pending partner equipment submission in Asaba awaiting Studio Admin technical inspection.',
-      imageUrl: IMG_EQUIPMENT,
+      imageUrl: IMG_COMMERCIAL,
       maintenanceWindows: [],
       confirmedBookings: [],
     },
@@ -873,7 +880,7 @@ function createInitialSeedData(): StudioDatabase {
         'Flagship resort launch film in Asaba + 6 vertical social cutdowns and photography campaign for THRiLLZ discovery.',
       leadStatus: 'proposal_sent',
       assignedManagerName: 'Chidinma Okafor',
-      internalNotes: 'THRiLLZ ecosystem business referral; treatment approved for Asaba & Warri rollout.',
+      internalNotes: 'THRiLLZ UNIVERSE business referral; treatment approved for Asaba & Warri rollout.',
       submittedByUserId: 'usr-client-01',
       createdAt: now,
       updatedAt: now,
@@ -1054,7 +1061,7 @@ function createInitialSeedData(): StudioDatabase {
   ];
 
   return {
-    schemaVersion: '1c',
+    schemaVersion: '1d-supabase-auth',
     users,
     divisions,
     portfolio,
@@ -1083,12 +1090,22 @@ function createInitialSeedData(): StudioDatabase {
   };
 }
 
+const SEED_DEMO_USER_IDS = new Set([
+  'usr-super-admin',
+  'usr-pm-01',
+  'usr-client-01',
+  'usr-talent-01',
+  'usr-talent-02',
+  'usr-crew-01',
+  'usr-vendor-01',
+]);
+
 function migrateDbToPhase1C(existing: StudioDatabase): { db: StudioDatabase; migrated: boolean } {
   let migrated = false;
   const fresh = createInitialSeedData();
 
-  // Upgrade legacy Phase 1 database files created prior to Phase 1C
-  if (existing.schemaVersion !== '1c') {
+  // Upgrade legacy database files created prior to Phase 1C or Shared Supabase Auth (1d)
+  if (existing.schemaVersion !== '1c' && existing.schemaVersion !== '1d-supabase-auth') {
     migrated = true;
 
     // Preserve any user-created non-seed records (users, enquiries, rentals, portfolio, equipment, opportunities)
@@ -1125,7 +1142,24 @@ function migrateDbToPhase1C(existing: StudioDatabase): { db: StudioDatabase; mig
       applications: existing.applications?.length ? existing.applications : fresh.applications,
       auditLogs: [fresh.auditLogs[0], ...(existing.auditLogs || [])].slice(0, 250),
     };
-    return { db: migratedDb, migrated: true };
+    existing = migratedDb;
+  }
+
+  // Strip deprecated PBKDF2 password hashes & tag seed demo records cleanly
+  if (existing.schemaVersion !== '1d-supabase-auth') {
+    existing.schemaVersion = '1d-supabase-auth';
+    migrated = true;
+  }
+  for (const user of existing.users || []) {
+    const legacy = user as StoredUser & { passwordHash?: string };
+    if ('passwordHash' in legacy) {
+      delete legacy.passwordHash;
+      migrated = true;
+    }
+    if (SEED_DEMO_USER_IDS.has(user.id) && !user.isSeedDemo) {
+      user.isSeedDemo = true;
+      migrated = true;
+    }
   }
 
   if (!existing.serviceCoverage || existing.serviceCoverage.length === 0) {
@@ -1139,10 +1173,78 @@ function migrateDbToPhase1C(existing: StudioDatabase): { db: StudioDatabase; mig
       div.heroImage = IMG_HERO;
       migrated = true;
     }
+    if (div.summary.includes('the THRiLLZ ecosystem')) {
+      div.summary = div.summary.replace('the THRiLLZ ecosystem', 'THRiLLZ UNIVERSE');
+      migrated = true;
+    }
+    if (div.id === 'div-05' && div.philosophy.startsWith('Every Thrill Leaves a Trail')) {
+      div.philosophy =
+        'Every Thrill Needs a Deal — we turn brand narratives into live cultural experiences, installations, and movements across Asaba, Warri, Abraka, and Ughelli.';
+      migrated = true;
+    }
+    if (
+      div.id === 'div-05' &&
+      div.capabilities.includes('Integrated live capture & THRiLLZ TRAIL storytelling on site')
+    ) {
+      div.capabilities = div.capabilities.map((cap) =>
+        cap === 'Integrated live capture & THRiLLZ TRAIL storytelling on site'
+          ? 'Integrated live capture paired with TRAIL experience footprints & verified memory archives'
+          : cap
+      );
+      migrated = true;
+    }
   }
   for (const pf of existing.portfolio || []) {
     if (pf.coverImage === LEGACY_HERO) {
       pf.coverImage = IMG_HERO;
+      migrated = true;
+    }
+    if (pf.clientName === 'THRiLLZ Ecosystem Partners') {
+      pf.clientName = 'THRiLLZ UNIVERSE Partners';
+      migrated = true;
+    }
+    if (
+      pf.id === 'pf-03' &&
+      pf.execution ===
+        'Engineered modular weather-sealed truss lighting paired with THRiLLZ TRAIL guest check-ins and real-time creator reels.'
+    ) {
+      pf.execution =
+        'Engineered modular weather-sealed truss lighting paired with TRAIL verified experience footprints, guest check-ins, and personal memory archives.';
+      migrated = true;
+    }
+  }
+  for (const enq of existing.enquiries || []) {
+    if (enq.internalNotes && enq.internalNotes.includes('THRiLLZ ecosystem business referral')) {
+      enq.internalNotes = enq.internalNotes.replace(
+        'THRiLLZ ecosystem business referral',
+        'THRiLLZ UNIVERSE business referral'
+      );
+      migrated = true;
+    }
+  }
+
+  const talentImageUpgrades: Record<string, { from: string[]; to: string }> = {
+    'tal-01': { from: [IMG_MUSIC], to: IMG_TALENT_EJIRO },
+    'tal-02': { from: [IMG_HERO, LEGACY_HERO], to: IMG_TALENT_TEGA },
+    'tal-03': { from: [IMG_ACTIVATION], to: IMG_TALENT_AMARA },
+  };
+  for (const tal of existing.talents || []) {
+    const upgrade = talentImageUpgrades[tal.id];
+    if (upgrade && upgrade.from.includes(tal.portraitUrl || '')) {
+      tal.portraitUrl = upgrade.to;
+      migrated = true;
+    }
+  }
+
+  const equipmentImageUpgrades: Record<string, { from: string[]; to: string }> = {
+    'eq-02': { from: [IMG_EQUIPMENT], to: IMG_EQUIP_ANAMORPHIC },
+    'eq-04': { from: [IMG_EQUIPMENT], to: IMG_EQUIP_AUDIO },
+    'eq-05': { from: [IMG_EQUIPMENT], to: IMG_COMMERCIAL },
+  };
+  for (const eq of existing.equipment || []) {
+    const upgrade = equipmentImageUpgrades[eq.id];
+    if (upgrade && upgrade.from.includes(eq.imageUrl || '')) {
+      eq.imageUrl = upgrade.to;
       migrated = true;
     }
   }
@@ -1191,8 +1293,9 @@ export function saveDb(db: StudioDatabase): void {
 }
 
 export function sanitizeUser(user: StoredUser): PublicUser {
-  const { passwordHash: _omit, ...pub } = user;
-  return pub;
+  const { isSeedDemo: _seed, ...rest } = user as StoredUser & { passwordHash?: string };
+  delete rest.passwordHash;
+  return rest;
 }
 
 export function appendAuditLog(

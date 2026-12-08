@@ -28,8 +28,9 @@ export function getEcosystemBridgeStatus(): EcosystemBridgeStatus {
     studioDomain: 'studio.thrillz.org',
     sharedSupabaseConfigured: sys.supabaseConfigured,
     sharedAuthReady: Boolean(
-      sys.supabaseConfigured &&
-        process.env.THRILLZ_SHARED_AUTH_ENABLED === 'true'
+      sys.supabaseAuthReady &&
+        sys.supabaseClientReady &&
+        (process.env.THRILLZ_SHARED_AUTH_ENABLED !== 'false')
     ),
     geography: {
       defaultCity: THRILLZ_ECOSYSTEM_CONFIG.geography.defaultCity,

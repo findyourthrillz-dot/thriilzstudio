@@ -7,7 +7,13 @@ export interface BrandAssetConfig {
   domain: string;
   parentDomain: string;
   parentUrl: string;
+  studioRole: string;
   tagline: string;
+  studioSlogan: string;
+  studioSloganLines: readonly [string, string];
+  supportingStatement: string;
+  parentSlogan: string;
+  trailSlogan: string;
   ecosystemTagline: string;
   philosophy: string;
   contactEmail: string;
@@ -29,11 +35,14 @@ export interface BrandAssetConfig {
     surface: string;
     surfaceElevated: string;
     surfaceMuted: string;
+    border: string;
+    borderSubtle: string;
     ink: string;
     inkMuted: string;
     accent: string;
     accentHover: string;
     accentInk: string;
+    goldAccent: string;
     sealAmber: string;
   };
   media: {
@@ -49,11 +58,18 @@ export const BRAND_CONFIG: BrandAssetConfig = {
   masterBrand: 'THRiLLZ',
   studioName: 'THRiLLZ Creative Studio',
   shortMark: 'Creative Studio',
+  studioRole: 'The Creative Arm of THRiLLZ',
   domain: 'studio.thrillz.org',
   parentDomain: 'thrillz.org',
   parentUrl: THRILLZ_ECOSYSTEM_CONFIG.parentUrl,
-  tagline: 'IDEAS ARE ONLY THE BEGINNING.',
-  ecosystemTagline: THRILLZ_ECOSYSTEM_CONFIG.ecosystemTagline,
+  tagline: 'EVERY THRILL NEEDS A DEAL.',
+  studioSlogan: 'EVERY THRILL NEEDS A DEAL.',
+  studioSloganLines: ['EVERY THRILL', 'NEEDS A DEAL.'],
+  supportingStatement:
+    'We turn ideas into experiences, stories into movements, and creative visions into work that demands attention.',
+  parentSlogan: THRILLZ_ECOSYSTEM_CONFIG.parentSlogan,
+  trailSlogan: THRILLZ_ECOSYSTEM_CONFIG.trailSlogan,
+  ecosystemTagline: THRILLZ_ECOSYSTEM_CONFIG.parentSlogan,
   philosophy:
     'WE DON’T JUST CREATE IDEAS. WE HAVE THE PEOPLE, RESOURCES AND PRODUCTION CAPABILITIES TO BRING THEM TO LIFE.',
   contactEmail: 'studio@thrillz.org',
@@ -75,12 +91,15 @@ export const BRAND_CONFIG: BrandAssetConfig = {
     canvas: '#0A0A0A',
     surface: '#121212',
     surfaceElevated: '#181818',
-    surfaceMuted: '#1E1E1E',
+    surfaceMuted: '#1F1F1F',
+    border: '#262626',
+    borderSubtle: '#1F1F1F',
     ink: '#FFFFFF',
-    inkMuted: '#A1A1AA',
+    inkMuted: '#A3A3A3',
     accent: '#FF4D00',
     accentHover: '#FF6624',
     accentInk: '#0A0A0A',
+    goldAccent: '#FFB703',
     sealAmber: '#F59E0B',
   },
   media: {

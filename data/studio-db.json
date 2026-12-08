@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1c",
+  "schemaVersion": "1d-supabase-auth",
   "users": [
     {
       "id": "usr-super-admin",
@@ -16,8 +16,8 @@
         "studio_admin"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-pm-01",
@@ -33,8 +33,8 @@
         "production_manager"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-client-01",
@@ -49,8 +49,8 @@
         "client"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-talent-01",
@@ -64,8 +64,8 @@
         "represented_talent"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-talent-02",
@@ -79,8 +79,8 @@
         "registered_talent"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-crew-01",
@@ -94,8 +94,8 @@
         "crew_member"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     },
     {
       "id": "usr-vendor-01",
@@ -110,8 +110,8 @@
         "equipment_vendor"
       ],
       "status": "active",
-      "passwordHash": "bae5850761c56bd063d34cd0490f792b:b28d36a6fb8a1c9faf5abc49e0cef2f9fdfd57c6159c689206f9a4716526752b22a7b91190933aa6d70ef4ff3eb1317c881ec583c8629088c0cc426405204920",
-      "createdAt": "2026-11-17T19:15:34.559Z"
+      "createdAt": "2026-11-17T19:15:34.559Z",
+      "isSeedDemo": true
     }
   ],
   "divisions": [
@@ -246,8 +246,8 @@
       "slug": "experiences",
       "title": "Experiences & Creative Activations",
       "shortTitle": "Experiences",
-      "summary": "Physical brand activations, lifestyle events, campus pop-ups, cultural festivals, and immersive installations built in partnership with the THRiLLZ ecosystem.",
-      "philosophy": "Every Thrill Leaves a Trail — we turn brand narratives into live cultural experiences across Asaba, Warri, Abraka, and Ughelli.",
+      "summary": "Physical brand activations, lifestyle events, campus pop-ups, cultural festivals, and immersive installations built in partnership with THRiLLZ UNIVERSE.",
+      "philosophy": "Every Thrill Needs a Deal — we turn brand narratives into live cultural experiences, installations, and movements across Asaba, Warri, Abraka, and Ughelli.",
       "services": [
         "Brand activations",
         "Experiential marketing",
@@ -262,7 +262,7 @@
       "capabilities": [
         "Spatial fabrication, stage rigging, lighting design & audiovisual engineering",
         "Venue sourcing, local permit coordination, crowd flow & technical crew management",
-        "Integrated live capture & THRiLLZ TRAIL storytelling on site"
+        "Integrated live capture paired with TRAIL experience footprints & verified memory archives"
       ],
       "deliverables": [
         "3D spatial concepts & fabrication schematics",
@@ -344,14 +344,14 @@
       "id": "pf-03",
       "slug": "thrillz-trail-abraka-river-pavilion",
       "title": "THRiLLZ TRAIL: Abraka Riverfront Experience",
-      "clientName": "THRiLLZ Ecosystem Partners",
+      "clientName": "THRiLLZ UNIVERSE Partners",
       "category": "Brand Activations",
       "divisionSlug": "experiences",
       "year": 2026,
       "location": "Abraka, Delta State",
       "summary": "A two-day curated hospitality, lifestyle, and kinetic light installation linking local venues, campus creators, and live acoustic performances.",
       "challenge": "Deploy weather-resilient stage lighting, spatial sound, and a live portrait capture studio in a riverfront corridor.",
-      "execution": "Engineered modular weather-sealed truss lighting paired with THRiLLZ TRAIL guest check-ins and real-time creator reels.",
+      "execution": "Engineered modular weather-sealed truss lighting paired with TRAIL verified experience footprints, guest check-ins, and personal memory archives.",
       "outcomeMetrics": [
         "2,800+ verified attendees across two nights",
         "86 creator & hospitality partner features"
@@ -504,7 +504,7 @@
           "handle": "vimeo.com/ejirookoh"
         }
       ],
-      "portraitUrl": "/src/assets/images/portfolio_music_video_1794940928823.jpg",
+      "portraitUrl": "/src/assets/images/talent_director_ejiro_1795021356073.jpg",
       "thrillzPartnerId": "thz-creator-101",
       "featured": true,
       "email": "zainab.talent@example.com",
@@ -547,7 +547,7 @@
           "handle": "@tega.optics"
         }
       ],
-      "portraitUrl": "/src/assets/images/hero_delta_cinema_set_1794942890472.jpg",
+      "portraitUrl": "/src/assets/images/talent_dp_tega_1795021359478.jpg",
       "featured": true,
       "email": "crew@studio.thrillz.org",
       "phone": "+234 805 333 4422",
@@ -588,7 +588,7 @@
           "handle": "@amarachukwu"
         }
       ],
-      "portraitUrl": "/src/assets/images/portfolio_brand_activation_1794940929402.jpg",
+      "portraitUrl": "/src/assets/images/talent_actor_amara_1795021357384.jpg",
       "featured": true,
       "email": "amara.c@example.com",
       "phone": "+234 809 301 7742",
@@ -738,7 +738,7 @@
         "Pelican 1510 Custom Laser-Cut Flight Case"
       ],
       "description": "Matched 3-lens 2x anamorphic cinema prime set supplied by approved Asaba partner Anioma Cine Optics.",
-      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "imageUrl": "/src/assets/images/equip_anamorphic_lenses_1795021357824.jpg",
       "maintenanceWindows": [],
       "confirmedBookings": [
         {
@@ -792,7 +792,7 @@
         "Carbon Boom Pole & Wind Blimp"
       ],
       "description": "Complete dialogue and documentary location sound package stationed in our Warri hub.",
-      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "imageUrl": "/src/assets/images/equip_location_audio_1795021360565.jpg",
       "maintenanceWindows": [],
       "confirmedBookings": []
     },
@@ -816,7 +816,7 @@
         "12G-SDI & HDMI Dual Cross-Conversion"
       ],
       "description": "Pending partner equipment submission in Asaba awaiting Studio Admin technical inspection.",
-      "imageUrl": "/src/assets/images/equipment_cinema_rig_1794940930525.jpg",
+      "imageUrl": "/src/assets/images/portfolio_commercial_film_1794940928981.jpg",
       "maintenanceWindows": [],
       "confirmedBookings": []
     }
@@ -912,7 +912,7 @@
       "briefSummary": "Flagship resort launch film in Asaba + 6 vertical social cutdowns and photography campaign for THRiLLZ discovery.",
       "leadStatus": "proposal_sent",
       "assignedManagerName": "Chidinma Okafor",
-      "internalNotes": "THRiLLZ ecosystem business referral; treatment approved for Asaba & Warri rollout.",
+      "internalNotes": "THRiLLZ UNIVERSE business referral; treatment approved for Asaba & Warri rollout.",
       "submittedByUserId": "usr-client-01",
       "createdAt": "2026-11-17T19:15:34.559Z",
       "updatedAt": "2026-11-17T19:15:34.559Z"

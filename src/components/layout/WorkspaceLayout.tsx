@@ -187,11 +187,11 @@ export function WorkspaceLayout({
   }
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-[#121212] border-r border-white/10 w-64">
-      <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
+    <div className="flex flex-col h-full bg-[#121212] border-r border-[#262626] w-64">
+      <div className="h-16 px-5 flex items-center justify-between border-b border-[#262626] shrink-0">
         <Link to="/" className="inline-flex items-center gap-2 whitespace-nowrap">
           <img src={BRAND_CONFIG.logos.primarySvgUrl} alt="THRiLLZ" className="h-5 w-auto block" />
-          <span className="text-[11px] font-mono text-[#A1A1AA] border-l border-white/15 pl-2">
+          <span className="text-[11px] font-mono text-[#A3A3A3] border-l border-[#262626] pl-2">
             Studio
           </span>
         </Link>
@@ -199,7 +199,7 @@ export function WorkspaceLayout({
           type="button"
           aria-label="Close sidebar"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1.5 text-[#A1A1AA] hover:text-[#FFFFFF]"
+          className="lg:hidden p-1.5 text-[#A3A3A3] hover:text-[#FFFFFF]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -207,7 +207,7 @@ export function WorkspaceLayout({
 
       <div className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
         <div>
-          <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3]">
             Operations Workspace
           </p>
           <nav aria-label="Workspace" className="space-y-1">
@@ -221,8 +221,8 @@ export function WorkspaceLayout({
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#FF4D00]/15 text-[#FF4D00]'
-                      : 'text-[#A1A1AA] hover:text-[#FFFFFF] hover:bg-white/5'
+                      ? 'bg-[#1F1F1F] text-[#FF4D00] border border-[#262626]'
+                      : 'text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#1F1F1F]/60 border border-transparent'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -235,7 +235,7 @@ export function WorkspaceLayout({
 
         {adminLinks.length > 0 && (
           <div>
-            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#A3A3A3] flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-[#FF4D00]" aria-hidden="true" />
               Administration
             </p>
@@ -250,7 +250,7 @@ export function WorkspaceLayout({
                     className={`block px-3 py-2 rounded-lg text-sm font-bold transition-colors whitespace-nowrap truncate ${
                       active
                         ? 'bg-[#FF4D00] text-[#0A0A0A]'
-                        : 'font-medium text-[#A1A1AA] hover:text-[#FFFFFF] hover:bg-white/5'
+                        : 'font-medium text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#1F1F1F]/60'
                     }`}
                   >
                     {item.label}
@@ -262,24 +262,24 @@ export function WorkspaceLayout({
         )}
       </div>
 
-      <div className="p-4 border-t border-white/10 space-y-3 shrink-0">
+      <div className="p-4 border-t border-[#262626] space-y-3 shrink-0">
         <div className="px-1">
           <div className="text-sm font-medium text-[#FFFFFF] truncate">{user?.fullName}</div>
-          <div className="text-xs text-[#A1A1AA] truncate">
+          <div className="text-xs text-[#A3A3A3] truncate">
             {user?.roles.map(getRoleDisplayLabel).join(' · ')}
           </div>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/"
-            className="flex-1 text-center px-3 py-1.5 text-xs font-medium border border-white/15 rounded-lg text-[#FFFFFF] hover:bg-white/5 transition-colors"
+            className="flex-1 text-center px-3 py-1.5 text-xs font-medium border border-[#262626] rounded-lg text-[#FFFFFF] hover:bg-[#1F1F1F] transition-colors"
           >
             Public Site
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-white/15 rounded-lg text-[#A1A1AA] hover:text-red-300 hover:border-red-500/30 transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#262626] rounded-lg text-[#A3A3A3] hover:text-red-300 hover:border-red-500/30 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
             Sign Out
@@ -291,7 +291,7 @@ export function WorkspaceLayout({
           rel="noreferrer"
           className="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-[#F59E0B] hover:text-[#FFFFFF] transition-colors"
         >
-          <span>THRiLLZ Ecosystem</span>
+          <span>THRiLLZ UNIVERSE</span>
           <ExternalLink className="w-3 h-3" aria-hidden="true" />
         </a>
       </div>
@@ -318,18 +318,18 @@ export function WorkspaceLayout({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 px-6 border-b border-white/10 bg-[#0A0A0A]/95 flex items-center justify-between gap-4 shrink-0">
+        <header className="h-16 px-6 border-b border-[#262626] bg-[#0A0A0A]/95 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               aria-label="Open workspace menu"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 text-[#A1A1AA] hover:text-[#FFFFFF] rounded-lg hover:bg-white/5"
+              className="lg:hidden p-2 text-[#A3A3A3] hover:text-[#FFFFFF] rounded-lg hover:bg-[#1F1F1F]"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <div className="text-xs font-mono text-[#A1A1AA] truncate">{breadcrumb}</div>
+              <div className="text-xs font-mono text-[#A3A3A3] truncate">{breadcrumb}</div>
               <h1 className="text-base font-semibold text-[#FFFFFF] truncate">{title}</h1>
             </div>
           </div>
@@ -340,7 +340,7 @@ export function WorkspaceLayout({
               aria-label={`Notifications (${unreadCount} unread)`}
               aria-expanded={notifOpen}
               onClick={() => setNotifOpen((p) => !p)}
-              className="relative p-2 text-[#A1A1AA] hover:text-[#FFFFFF] rounded-lg border border-white/10 hover:bg-white/5 transition-colors"
+              className="relative p-2 text-[#A3A3A3] hover:text-[#FFFFFF] rounded-lg border border-[#262626] hover:bg-[#1F1F1F] transition-colors"
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
@@ -352,28 +352,28 @@ export function WorkspaceLayout({
 
             <Link
               to="/contact"
-              className="hidden sm:inline-flex px-3.5 py-2 text-xs font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-lg hover:bg-[#FF6624] transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex px-3.5 py-2 text-xs font-bold bg-[#FF4D00] text-[#0A0A0A] rounded-xl hover:bg-[#FF6624] transition-colors whitespace-nowrap"
             >
               New Project Brief
             </Link>
 
             {notifOpen && (
-              <div className="absolute right-0 top-12 w-80 sm:w-96 bg-[#121212] border border-white/15 rounded-xl shadow-2xl z-50 p-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="absolute right-0 top-12 w-80 sm:w-96 bg-[#121212] border border-[#262626] rounded-xl shadow-2xl z-50 p-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#262626]">
                   <span className="text-xs font-semibold text-[#FFFFFF]">
                     Studio Notifications
                   </span>
                   <button
                     type="button"
                     onClick={() => setNotifOpen(false)}
-                    className="text-xs text-[#A1A1AA] hover:text-[#FFFFFF]"
+                    className="text-xs text-[#A3A3A3] hover:text-[#FFFFFF]"
                   >
                     Close
                   </button>
                 </div>
-                <div className="max-h-72 overflow-y-auto divide-y divide-white/10 mt-2">
+                <div className="max-h-72 overflow-y-auto divide-y divide-[#1F1F1F] mt-2">
                   {activeNotifications.length === 0 ? (
-                    <p className="py-6 text-center text-xs text-[#A1A1AA]">
+                    <p className="py-6 text-center text-xs text-[#A3A3A3]">
                       No notifications yet.
                     </p>
                   ) : (
@@ -381,14 +381,14 @@ export function WorkspaceLayout({
                       <div key={n.id} className="py-3 flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="text-xs font-medium text-[#FFFFFF]">{n.title}</div>
-                          <p className="text-xs text-[#A1A1AA] mt-0.5 leading-relaxed">{n.body}</p>
+                          <p className="text-xs text-[#A3A3A3] mt-0.5 leading-relaxed">{n.body}</p>
                         </div>
                         {!n.read && (
                           <button
                             type="button"
                             aria-label={`Mark notification '${n.title}' read`}
                             onClick={() => handleMarkRead(n.id)}
-                            className="p-1 text-[#FF4D00] hover:bg-white/5 rounded shrink-0"
+                            className="p-1 text-[#FF4D00] hover:bg-[#1F1F1F] rounded shrink-0"
                           >
                             <Check className="w-3.5 h-3.5" />
                           </button>

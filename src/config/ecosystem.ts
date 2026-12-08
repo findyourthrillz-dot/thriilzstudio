@@ -76,8 +76,10 @@ export const THRILLZ_ECOSYSTEM_CONFIG = {
   parentBrand: 'THRiLLZ',
   parentUrl: 'https://thrillz.org',
   studioUrl: 'https://studio.thrillz.org',
-  divisionName: 'Creative Studio Division',
-  ecosystemTagline: 'Every Thrill Leaves a Trail',
+  divisionName: 'The Creative Arm of THRiLLZ',
+  parentSlogan: 'FIND YOUR THRILL.',
+  trailSlogan: 'EVERY THRILL LEAVES A TRAIL.',
+  ecosystemTagline: 'FIND YOUR THRILL.',
   supportEmail: 'findyourthrillz@gmail.com',
   studioEmail: 'studio@thrillz.org',
   geography: {
@@ -92,7 +94,7 @@ export const THRILLZ_ECOSYSTEM_CONFIG = {
     {
       label: 'THRiLLZ Platform',
       href: 'https://thrillz.org',
-      description: 'Return to the main THRiLLZ discovery and lifestyle ecosystem',
+      description: 'THRiLLZ — FIND YOUR THRILL. Return to the main THRiLLZ discovery and lifestyle ecosystem',
     },
     {
       label: 'Discover Delta',
@@ -102,7 +104,7 @@ export const THRILLZ_ECOSYSTEM_CONFIG = {
     {
       label: 'THRiLLZ TRAIL',
       href: 'https://thrillz.org/trail',
-      description: 'Interactive city trails and curated cultural experiences',
+      description: 'TRAIL — EVERY THRILL LEAVES A TRAIL. Experience footprints, verified check-ins, and personal memory archives',
     },
     {
       label: 'Partner With THRiLLZ',
@@ -145,9 +147,9 @@ export const THRILLZ_ECOSYSTEM_CONFIG = {
     {
       id: 'shared_auth',
       title: 'Shared THRiLLZ Supabase User Identity',
-      status: 'prepared_pending_shared_env',
-      summary: 'Nullable thrillz_user_id mapping prepared across studio_profiles & auth contracts.',
-      notes: 'Studio retains isolated studio_* tables and PBKDF2/cookie auth; connects to shared Supabase Auth when thrillz.org SUPABASE_URL & JWT/Auth keys are provisioned.',
+      status: 'implemented_contract',
+      summary: 'Browser and Express server authenticate via shared THRiLLZ Supabase Auth and map auth.uid() into isolated studio_profiles.',
+      notes: 'Legacy custom password/cookie auth removed. Protected API routes verify Supabase Bearer tokens via auth.getUser(token); Studio roles remain isolated from thrillz.org roles via migration 0004_shared_supabase_auth_and_rls.sql.',
     },
     {
       id: 'business_directory',
@@ -172,9 +174,9 @@ export const THRILLZ_ECOSYSTEM_CONFIG = {
     },
     {
       id: 'trail_integration',
-      title: 'THRiLLZ TRAIL Visual Storytelling Sync',
+      title: 'TRAIL Experience Footprint & Memory Sync',
       status: 'requires_parent_repo_access',
-      summary: 'Typed contract for linking Studio original productions & cultural documentaries into THRiLLZ TRAIL.',
+      summary: 'Typed contract for linking Studio-captured event recaps into verified TRAIL experience footprints and memory archives (EVERY THRILL LEAVES A TRAIL.).',
       notes: 'Requires parent thrillz.org repository API/table inspection.',
     },
     {

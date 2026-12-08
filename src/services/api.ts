@@ -1,3 +1,4 @@
+import { supabase } from '../lib/supabase';
 import type {
   AuditLogRecord,
   DivisionCityCoverage,
@@ -20,20 +21,85 @@ import type {
 } from '../shared/types';
 import type { EcosystemBridgeStatus } from '../../server/services/ecosystemBridge';
 
-async function request<T>(url: string, options?: RequestInit): Promise<T> {
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+
+  constructor(message: string, status: number, code?: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+async function getActiveAccessToken(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token || null;
+  } catch {
+    return null;
+  }
+}
+
+async function request<T>(url: string, options?: RequestInit, retryAfterRefresh = true): Promise<T> {
+  const token = await getActiveAccessToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...((options?.headers as Record<string, string> | undefined) || {}),
+  };
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const res = await fetch(url, {
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options?.headers || {}),
-    },
+    credentials: 'same-origin',
     ...options,
+    headers,
   });
+
+  if (res.status === 401 && retryAfterRefresh && supabase && token) {
+    const { data: refreshed } = await supabase.auth.refreshSession().catch(() => ({
+      data: { session: null },
+    }));
+    if (refreshed.session?.access_token && refreshed.session.access_token !== token) {
+      return request<T>(
+        url,
+        {
+          ...options,
+          headers: {
+            ...(options?.headers || {}),
+            Authorization: `Bearer ${refreshed.session.access_token}`,
+          },
+        },
+        false
+      );
+    }
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw new ApiError(
+      data.error || `Request failed (${res.status})`,
+      res.status,
+      typeof data.code === 'string' ? data.code : undefined
+    );
   }
   return data as T;
+}
+
+export interface AuthMeResponse {
+  user: PublicUser | null;
+  onboardingRequired?: boolean;
+  hasMetadataDraft?: boolean;
+  authIdentity?: {
+    id: string;
+    email: string;
+    emailConfirmed: boolean;
+    fullName?: string;
+  };
+  supabaseAuthReady?: boolean;
 }
 
 export interface PublicOverviewResponse {
@@ -144,19 +210,28 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  // Auth
-  me: () => request<{ user: PublicUser | null }>('/api/auth/me'),
-  login: (email: string, password: string) =>
-    request<{ user: PublicUser }>('/api/auth/login', {
+  // Shared Supabase Auth & Studio Onboarding
+  me: (accessToken?: string) =>
+    request<AuthMeResponse>(
+      '/api/auth/me',
+      accessToken
+        ? { headers: { Authorization: `Bearer ${accessToken}` } }
+        : undefined
+    ),
+  completeOnboarding: (payload: Record<string, unknown>, accessToken?: string) =>
+    request<{ user: PublicUser; alreadyOnboarded?: boolean }>(
+      '/api/auth/onboarding',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined,
+      }
+    ),
+  logAuthAuditEvent: (event: 'signed_in' | 'password_updated' | 'signed_out') =>
+    request<{ ok: boolean }>('/api/auth/audit-event', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ event }),
     }),
-  register: (payload: Record<string, unknown>) =>
-    request<{ user: PublicUser }>('/api/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-  logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
 
   // Dashboard
   getDashboardSummary: () => request<DashboardSummaryResponse>('/api/dashboard/summary'),

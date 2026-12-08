@@ -1,6 +1,9 @@
 import React from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { MobileBottomNav } from './MobileBottomNav';
+import { SavedShortlistDrawer } from './SavedShortlistDrawer';
+import { QuickBriefModal } from './QuickBriefModal';
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -8,6 +11,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <MobileBottomNav />
+      <SavedShortlistDrawer />
+      <QuickBriefModal />
     </div>
   );
 }
